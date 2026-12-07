@@ -86,9 +86,6 @@
     padding-top: 1.0625rem;
     box-sizing: border-box;
 }
-.container-form .container-title-img-form .img-form .img-back-arrow:hover{
-    opacity: 0.5;
-}
 .container-form .info p{
     padding-bottom: 0.3125rem;
     padding-top: 0.3125rem;
@@ -123,7 +120,7 @@
     flex-direction: column;
     box-sizing: border-box;
 }
-.container-form .btns .btn-cancel{
+.container-form .btns button{
     width: 12.5rem;
     height: 1.875rem;
     border-radius: 0.625rem;
@@ -133,7 +130,7 @@
     color: #55463C;
     cursor: pointer;
 }
-.container-form .btns .btn-cancel:hover{
+.container-form .btns button:hover{
     width: 12.5rem;
     height: 1.875rem;
     border-radius: 0.625rem;
@@ -154,11 +151,7 @@
     font-weight: bold;
     cursor: pointer;
 }
-.container-form .btns .btn-register:hover{
-    width: 12.5rem;
-    height: 1.875rem;
-    border-radius: 0.625rem;
-    border: 0.125rem solid #55463C;
+.container-form .btns .btn-register{
     background-color: #55463C;
     color: white;
     font-weight: bold;

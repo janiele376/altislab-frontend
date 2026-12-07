@@ -44,7 +44,7 @@
     flex-direction: column;
     align-items: center;
     padding: 1.25rem;
-    margin-top: -7rem;
+    margin-top: -2.5rem;
     box-sizing: border-box;
 }
 .container-profile .title-form{
@@ -97,7 +97,7 @@
     cursor: pointer;
 }
 .container-profile .container-btns .btn-accessibility:hover{
-    background-color: #DBC2B0;
+    background-color: #9a7b66;
     color: #55463C;
     border: 0.125rem solid #55463C;
     border-top-right-radius: 5rem;
@@ -146,7 +146,7 @@
     cursor: pointer;
 }
 .container-profile .edit-info:hover{
-    background-color: #55463C;
+    background-color: #9a7b66;
     color: white;
     border: 0.125rem solid #55463C;
     border-radius: 5rem;
@@ -159,4 +159,3 @@
 .container-profile .edit-info .edit-figure{
     padding-right: 0.5rem;
 }
-/*responsivade do celular*/
