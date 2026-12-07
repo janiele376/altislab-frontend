@@ -94,6 +94,7 @@
     border-bottom-right-radius: 5rem;
     width: 10rem;
     height: 2rem;
+    cursor: pointer;
 }
 .container-profile .container-btns .btn-accessibility:hover{
     background-color: #9a7b66;
@@ -103,6 +104,8 @@
     border-bottom-right-radius: 5rem;
     width: 10rem;
     height: 2rem;
+    opacity: 0.5;
+    cursor: pointer;
 }
 .container-profile .line{
     width: 20rem;
@@ -140,6 +143,7 @@
     width: 10rem;
     height: 2rem;
     margin-left: 10rem;
+    cursor: pointer;
 }
 .container-profile .edit-info:hover{
     background-color: #9a7b66;
@@ -149,8 +153,9 @@
     width: 10rem;
     height: 2rem;
     margin-left: 10rem;
+    opacity: 0.5;
+    cursor: pointer;
 }
 .container-profile .edit-info .edit-figure{
     padding-right: 0.5rem;
 }
-/*responsivade do celular*/
