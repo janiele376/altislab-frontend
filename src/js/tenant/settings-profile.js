@@ -1,21 +1,53 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const profileName = document.getElementById('profile-name');
-    const profileEmail = document.getElementById('profile-email');
-    const profilePhone = document.getElementById('profile-phone');
-    const profileBirth = document.getElementById('profile-birth');
-    const profileCpf = document.getElementById('profile-cpf');
-    const profileAddress = document.getElementById('profile-address');
+const usuarios = JSON.parse(localStorage.getItem("usuarios")) || []
+const userLoggedId = Number(localStorage.getItem("userLoggedId"))
 
-    const usuarios = JSON.parse(localStorage.getItem('usuarios_biblioteca')) || [];
+let profilePhoto = document.querySelector(".img-user")
+let profileName = document.querySelector("#profile-name")
+let profileEmail = document.querySelector("#profile-email")
+let profilePhone = document.querySelector("#profile-phone")
+let profileBirth = document.querySelector("#profile-birth")
+let profileCpf = document.querySelector("#profile-cpf")
+let profileAddress = document.querySelector("#profile-address")
 
-    if (usuarios.length > 0) {
-        const usuarioAtual = usuarios[usuarios.length - 1];
+const userLogged = usuarios.find(function (user) {
+    return user.id === userLoggedId
+})
 
-        if (profileName) profileName.textContent = usuarioAtual.nome || 'Maria Silva';
-        if (profileEmail) profileEmail.textContent = usuarioAtual.email || 'maria.silva@email.com';
-        if (profilePhone) profilePhone.textContent = usuarioAtual.telefone || '(99) 99999-9999';
-        if (profileBirth) profileBirth.textContent = usuarioAtual.dataNasc || '01/01/2000';
-        if (profileCpf) profileCpf.textContent = usuarioAtual.cpf || '000.000.000-00';
-        if (profileAddress) profileAddress.textContent = usuarioAtual.localizacao || 'Rua das Flores, 123 - Centro';
+if (!userLogged) {
+    window.location.href = "../index.html"
+}
+else {
+    showProfile()
+}
+
+function showProfile() {
+
+    profileName.textContent = userLogged.name
+
+    profileEmail.innerHTML =
+        '<span data-translation="label_email">E-mail: </span> ' +
+        userLogged.email
+
+    profilePhone.innerHTML =
+        '<span data-translation="label_phone">Telefone: </span> ' +
+        userLogged.phone
+
+    profileBirth.innerHTML =
+        '<span data-translation="label_birth_date">Data de Nascimento: </span> ' +
+        userLogged.dateBirth
+
+    profileCpf.innerHTML =
+        '<span data-translation="label_cpf">CPF: </span> ' +
+        userLogged.cpf
+
+    profileAddress.innerHTML =
+        '<span data-translation="label_address">Endereço: </span> ' +
+        userLogged.local
+
+    if (userLogged.photoProfile) {
+        profilePhoto.src = userLogged.photoProfile
     }
-});
+    else {
+        profilePhoto.src = "../../imgs/user.svg"
+    }
+}

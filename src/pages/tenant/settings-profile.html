@@ -1,70 +1,167 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Configurações</title>
-    <link rel="stylesheet" href="../../style/tenant/settings-profile.css"></head>
+
+    <title data-translation="doc_title_settings">Configurações</title>
+
+    <link rel="stylesheet" href="../../style/tenant/settings-profile.css">
+    <link rel="stylesheet" href="../../style/theme.css">
+
+    <script src="../../js/tenant/settings-profile.js" defer></script>
+    <script src="../../js/utils/theme.js" defer></script>
+    <script src="../../js/utils/language.js" defer></script>
 </head>
-    <body>
+
+<body>
+
     <header id="header">
+
         <div class="container-title">
-            <img class="img-book" alt="logo" src="../../imgs/book.svg">
-            <h2 class="title">Biblioteca Configurações</h2>
+
+            <img class="img-book" src="../../imgs/book.svg" alt="Logo">
+
+            <h2 class="title" data-translation="header_title_settings">
+                Biblioteca Configurações
+            </h2>
+
         </div>
+
     </header>
 
-    <section id="body">
+    <main id="body">
 
-        <article class="container-profile">
+        <section class="container-profile">
+
             <div class="container-title-img-form">
+
                 <div class="img-form">
-                    <a href="../../pages/tenant/dashboard-tenant.html">
-                        <img src="../../imgs/back-arrow.svg">
+
+                    <a href="../tenant/dashboard-tenant.html">
+                        <img src="../../imgs/back-arrow.svg" alt="Voltar">
                     </a>
+
                 </div>
+
                 <div class="title-form">
-                    <img src="../../imgs/book.svg">
-                    <h2>Configurações</h2>
+
+                    <img src="../../imgs/book.svg" alt="Ícone Livro">
+
+                    <h2 data-translation="title_settings">
+                        Configurações
+                    </h2>
+
                 </div>
+
             </div>
 
             <div class="container-btns">
-                <button class="btn-profile">Perfil</button>
-                <button class="btn-accessibility" onclick="window.location.href='../tenant/settings-accessibility.html'">Acessibilidade</button>
+
+                <button type="button" class="btn-profile active" data-translation="tab_profile">
+                    Perfil
+                </button>
+
+                <a href="../tenant/settings-accessibility.html" class="btn-accessibility"
+                    data-translation="tab_accessibility">
+                    Acessibilidade
+                </a>
+
             </div>
 
             <div class="container-img-profile">
-                <img src="../../imgs/user-img-ex.jpg" class="img-user">
-                <p class="nome-user">Nome Completo</p>
+
+                <img class="img-user" src="../../imgs/user.svg" alt="Foto de perfil">
+
+                <p id="profile-name" class="nome-user">
+                    Nome Completo
+                </p>
+
             </div>
 
             <hr class="line">
 
-            <div class="container-imgs-info-profile">
-                <div class="imgs-profile">
-                    <img src="../../imgs/mail.svg">
-                    <img src="../../imgs/telephone.svg">
-                    <img src="../../imgs/calendar.svg">
-                    <img src="../../imgs/cpf.svg">
-                    <img src="../../imgs/location.svg">
+            <div class="container-profile-information">
+
+                <div class="profile-info">
+
+                    <img src="../../imgs/mail.svg" alt="E-mail">
+
+                    <p id="profile-email">
+                        <span data-translation="label_email">
+                            E-mail:
+                        </span>
+                    </p>
 
                 </div>
-            
-                <div class="info-profile">
-                    <p>E-mail: </p>
-                    <p>Telefone: </p>
-                    <p>Data de Nascimento: </p>
-                    <p>CPF: </p>
-                    <p>Endereço: </p>
+
+                <div class="profile-info">
+
+                    <img src="../../imgs/telephone.svg" alt="Telefone">
+
+                    <p id="profile-phone">
+                        <span data-translation="label_phone">
+                            Telefone:
+                        </span>
+                    </p>
+
                 </div>
+
+                <div class="profile-info">
+
+                    <img src="../../imgs/calendar.svg" alt="Data de Nascimento">
+
+                    <p id="profile-birth">
+                        <span data-translation="label_birth_date">
+                            Data de Nascimento:
+                        </span>
+                    </p>
+
+                </div>
+
+                <div class="profile-info">
+
+                    <img src="../../imgs/cpf.svg" alt="CPF">
+
+                    <p id="profile-cpf">
+                        <span data-translation="label_cpf">
+                            CPF:
+                        </span>
+                    </p>
+
+                </div>
+
+                <div class="profile-info">
+
+                    <img src="../../imgs/location.svg" alt="Endereço">
+
+                    <p id="profile-address">
+                        <span data-translation="label_address">
+                            Endereço:
+                        </span>
+                    </p>
+
+                </div>
+
             </div>
 
             <hr class="line">
 
-            <button class="edit-info" onclick="window.location.href='../tenant/editing-information.html'"><img src="../../imgs/edit-info.svg" class="edit-figure">Editar Informações</button>
-        </article>
+            <a href="../tenant/editing-information.html" class="edit-info">
 
-    </section>
+                <img src="../../imgs/edit-info.svg" class="edit-figure" alt="Editar">
+
+                <span data-translation="btn_edit_info">
+                    Editar Informações
+                </span>
+
+            </a>
+
+        </section>
+
+    </main>
+
 </body>
+
 </html>
