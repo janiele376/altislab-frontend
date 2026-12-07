@@ -1,190 +1,260 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title data-translation="doc_title_publishers">Editoras</title>
+
     <link rel="stylesheet" href="../../style/admin/list-publishers.css">
+    <link rel="stylesheet" href="../../style/theme.css">
+
+
+    <script src="../../js/utils/masks.js" defer></script>
     <script src="../../js/admin/list-publishers.js" defer></script>
-    <title>Editoras</title>
+    <script src="../../js/utils/theme.js" defer></script>
+    <script src="../../js/utils/language.js" defer></script>
 </head>
+
 <body>
+
     <header id="header">
+
         <div class="container-title">
-            <img class="img-book" alt="logo" src="../../imgs/book.svg">
-            <h2 class="title">Biblioteca Listar Editoras</h2>
+
+            <img class="img-book" src="../../imgs/book.svg" alt="Logo">
+
+            <h2 class="title" data-translation="header_title_publishers">
+                Biblioteca Listar Editoras
+            </h2>
+
             <div class="container-dashboard-header">
+
                 <div class="imgs">
-                    <img src="../../imgs/user-img-ex.jpg" class="img-user" alt="usuário">
-                    <a href="../admin/settings.html"><img src="../../imgs/adjustments.svg" class="img-adjustments" alt="ajustes"></a>  
+
+                    <img src="../../imgs/user.svg" class="img-user" alt="Usuário">
+
+                    <a href="../admin/settings.html">
+                        <img src="../../imgs/adjustments.svg" class="img-adjustments" alt="Ajustes">
+                    </a>
+
                 </div>
-                <div class="text">   
-                    <p>Usuário</p>  <p>Ajustes</p>
+
+                <div class="text">
+                    <p data-translation="nav_user">Usuário</p>
+                    <p data-translation="nav_settings">Ajustes</p>
                 </div>
+
             </div>
+
         </div>
+
     </header>
 
-    <section id="body">
-        <article class="container-menu">
-            <button class="btn-publishers">Editoras</button>
-            <button class="btn-books"><a href="../admin/list-books.html">Livros</a></button>      
-            <button class="btn-users"><a href="../admin/list-users.html">Usuários</a></button>
-            <button class="btn-rentals"><a href="../admin/list-rentals.html">Aluguéis</a></button>
-            <button class="btn-dashboard"><a href="../admin/dashboard-admin.html">Dashboard</a></button>
-        </article>
+    <main id="body">
 
-        <article class="container-rentals">
-            <div class="container-create-rental">
-                <h2>Criar Editora</h2>
-                <button class="btn-create-rental" id="open-modal-create">+ Nova Editora</button>    
+        <nav class="container-menu">
+
+            <a class="menu-item" href="../admin/dashboard-admin.html" data-translation="menu_dashboard">
+                Dashboard
+            </a>
+
+            <a class="menu-item" href="../admin/list-users.html" data-translation="menu_users">
+                Usuários
+            </a>
+
+            <a class="menu-item" href="../admin/list-rentals.html" data-translation="menu_rentals">
+                Aluguéis
+            </a>
+
+            <a class="menu-item" href="../admin/list-books.html" data-translation="menu_books">
+                Livros
+            </a>
+
+            <a class="menu-item active" href="../admin/list-publishers.html" data-translation="menu_publishers">
+                Editoras
+            </a>
+
+        </nav>
+
+        <section class="container-publishers">
+
+            <div class="container-create-publisher">
+
+                <h2 data-translation="title_create_publisher">
+                    Criar Editora
+                </h2>
+
+                <button type="button" class="btn-create-publisher" id="open-modal-create"
+                    data-translation="btn_new_publisher">
+                    + Nova Editora
+                </button>
+
             </div>
 
             <div class="container-list">
+
                 <div class="container-search">
-                    <input type="text" placeholder="pesquisar editora..." class="input-search">
-                    <p>|</p>
-                    <img src="../../imgs/filters.svg" alt="filtros">
-                    <img src="../../imgs/search.svg" alt="pesquisar">
+
+                    <input type="text" id="input-search" class="input-search" placeholder="Pesquisar editora..."
+                        data-translation-placeholder="placeholder_search_publisher">
+
+                    <img src="../../imgs/filters.svg" id="btn-filter" alt="Filtros">
+
+                    <img src="../../imgs/search.svg" id="btn-search" alt="Pesquisar">
+
                 </div>
-                
+
                 <hr class="line-search">
 
                 <div class="container-table-info">
-                    <h3>ID</h3>
-                    <h3>Nome</h3>
-                    <h3>E-mail/Telefone</h3>
-                    <h3>Endereço</h3>
-                    <h3 class="action">Ações</h3>
+
+                    <h3 data-translation="col_id">
+                        ID
+                    </h3>
+
+                    <h3 data-translation="col_name">
+                        Nome
+                    </h3>
+
+                    <h3 data-translation="col_contact">
+                        E-mail/Telefone
+                    </h3>
+
+                    <h3 data-translation="col_address">
+                        Endereço
+                    </h3>
+
+                    <h3 class="action" data-translation="col_actions">
+                        Ações
+                    </h3>
+
                 </div>
 
-                <hr>
+                <hr class="line-header-divider">
 
-                <div class="container-table">
-                    <p class="id-p">1</p>
-                    <p class="name-p">HarperCollins</p>
-                    <p class="contact-p">editora@gmail.com | 99 9999-999</p>
-                    <p class="address-p">Rua do Jardim, 123</p>
-                    <div class="container-btns">
-                        <button class="btn-edit" onclick="abrirModalEditar('1', 'HarperCollins', '12.345.678/0001-90', 'editora@gmail.com', '99999999999', 'Rua do Jardim, 123')">Editar</button>
-                        <button class="btn-delete" onclick="abrirModalExcluir('1', 'HarperCollins')">Excluir</button>
-                    </div>
-                </div>
-            
-                <hr>
+                <div id="publishers-list"></div>
 
-                <div class="container-table">
-                    <p class="id-p">2</p>
-                    <p class="name-p">Rocco</p>
-                    <p class="contact-p">editora@gmail.com | 99 9999-999</p>
-                    <p class="address-p">Rua do Jardim, 123</p>
-                    <div class="container-btns">
-                        <button class="btn-edit" onclick="abrirModalEditar('2', 'Rocco', '98.765.432/0001-10', 'editora@gmail.com', '99999999999', 'Rua do Jardim, 123')">Editar</button>
-                        <button class="btn-delete" onclick="abrirModalExcluir('2', 'Rocco')">Excluir</button>
-                    </div>
+                <div class="btn-next-page">
+
+                    <button type="button" class="btn-prev" id="btn-prev">
+                        <img src="../../imgs/arrow_next_left.svg" alt="Página anterior">
+                    </button>
+
+                    <p>
+                        <span id="current-page">1</span>
+                        de
+                        <span id="total-pages">1</span>
+                    </p>
+
+                    <button type="button" class="btn-next" id="btn-next">
+                        <img src="../../imgs/arrow_next_right.svg" alt="Próxima página">
+                    </button>
+
                 </div>
 
-                <hr>
-
-                <div class="container-table">
-                    <p class="id-p">3</p>
-                    <p class="name-p">Companhia das Letras</p>
-                    <p class="contact-p">editora@gmail.com | 99 9999-999</p>
-                    <p class="address-p">Rua do Jardim, 123</p>
-                    <div class="container-btns">
-                        <button class="btn-edit" onclick="abrirModalEditar('3', 'Companhia das Letras', '45.678.901/0001-23', 'editora@gmail.com', '99999999999', 'Rua do Jardim, 123')">Editar</button>
-                        <button class="btn-delete" onclick="abrirModalExcluir('3', 'Companhia das Letras')">Excluir</button>
-                    </div>
-                </div>
-
-                <hr>
-
-                <div class="container-table">
-                    <p class="id-p">4</p>
-                    <p class="name-p">Companhia Nacional</p>
-                    <p class="contact-p">editora@gmail.com | 99 9999-999</p>
-                    <p class="address-p">Rua do Jardim, 123</p>
-                    <div class="container-btns">
-                        <button class="btn-edit" onclick="abrirModalEditar('4', 'Companhia Nacional', '11.223.344/0001-55', 'editora@gmail.com', '99999999999', 'Rua do Jardim, 123')">Editar</button>
-                        <button class="btn-delete" onclick="abrirModalExcluir('4', 'Companhia Nacional')">Excluir</button>
-                    </div>
-                </div>
-
-                <hr>
-
-                <div class="btn-next-page"> 
-                    <button class="btn-prev"><img src="../../imgs/arrow_next_left.svg" alt="anterior"></button>
-                    <p>1 de 5</p>
-                    <button class="btn-next"><img src="../../imgs/arrow_next_right.svg" alt="próximo"></button>
-                </div>
             </div>
-        </article>
+
+        </section>
 
         <dialog id="modal-create">
-            <div class="container-create-rentals">
-                <div class="container-title-rental">
-                    <a id="close-modal-create"><img src="../../imgs/back-arrow.svg" class="img-rental-form" alt="Voltar"></a>
-                    <h1 class="title-rental-form">Criar Editora</h1>
-                </div>
-                
-                <div class="container-form">
-                    <div>
-                        <p>Nome da Editora:</p>
-                        <input class="publisher-name" type="text">
-                    </div>
-                    <div>
-                        <p>CNPJ da Editora:</p>
-                        <input class="publisher-cnpj" type="text">
-                    </div>
-                    <div>
-                        <p>E-mail:</p>
-                        <input class="publisher-email" type="email">
-                    </div>
-                    <div>
-                        <p>Telefone:</p>
-                        <input class="publisher-phone" type="tel">
-                    </div>
-                    <div>
-                        <p>Endereço:</p>
-                        <input class="publisher-address" type="text">
-                    </div>
-                
-                    <div class="btns-rentals">
-                        <button class="btn-check"><img src="../../imgs/check.svg" alt="Confirmar">CONFIRMAR</button>
-                        <button class="btn-cancel" id="cancel-create"><img src="../../imgs/cancel.svg" alt="Cancelar">CANCELAR</button>
-                    </div>
-                </div>
-            </div>
-        </dialog>
 
-        <dialog id="modal-delete">
-            <div class="container-create-rentals modal-confirmation">
-                <div class="container-title-rental">
-                    <a id="close-modal-delete"><img src="../../imgs/back-arrow.svg" class="img-rental-form" alt="Voltar"></a>
-                    <h1 class="title-rental-form">Excluir Editora</h1>
+            <div class="container-create-publishers">
+
+                <div class="container-title-publisher">
+
+                    <button type="button" id="close-modal-create" class="btn-back-modal">
+                        <img src="../../imgs/back-arrow.svg" class="img-publisher-form" alt="Voltar">
+                    </button>
+
+                    <h2 class="title-publisher-form" id="modal-publisher-title"
+                        data-translation="modal_create_publisher_title">
+                        Criar Editora
+                    </h2>
+
                 </div>
-                
+
                 <div class="container-form">
-                    <div class="confirm-message">
-                        <p>Tem certeza de que deseja excluir esta editora?</p>
-                        <span class="warning-text">Esta ação não poderá ser desfeita.</span>
+
+                    <div class="input-group">
+
+                        <label for="publisher-name" data-translation="label_form_publisher_name">
+                            Nome da Editora:
+                        </label>
+
+                        <input class="publisher-name" id="publisher-name" type="text">
+
                     </div>
 
-                    <div class="rental-summary-details">
-                        <p><strong>ID:</strong> <span id="delete-publisher-id">1</span></p>
-                        <p><strong>Editora:</strong> <span id="delete-publisher-name">HarperCollins</span></p>
+                    <div class="input-group">
+
+                        <label for="publisher-cnpj" data-translation="label_form_publisher_cnpj">
+                            CNPJ da Editora:
+                        </label>
+
+                        <input class="publisher-cnpj" id="publisher-cnpj" type="text">
+
                     </div>
-                
-                    <div class="btns-rentals">
-                        <button class="btn-check btn-danger" id="confirm-delete">
-                            <img src="../../imgs/check.svg" alt="Confirmar">EXCLUIR
-                        </button>
-                        <button class="btn-cancel" id="cancel-delete">
-                            <img src="../../imgs/cancel.svg" alt="Cancelar">CANCELAR
-                        </button>
+
+                    <div class="input-group">
+
+                        <label for="publisher-email" data-translation="label_form_email">
+                            E-mail:
+                        </label>
+
+                        <input class="publisher-email" id="publisher-email" type="email">
+
                     </div>
+
+                    <div class="input-group">
+
+                        <label for="publisher-phone" data-translation="label_form_phone">
+                            Telefone:
+                        </label>
+
+                        <input class="publisher-phone" id="publisher-phone" type="tel">
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label for="publisher-address" data-translation="label_form_address">
+                            Endereço:
+                        </label>
+
+                        <input class="publisher-address" id="publisher-address" type="text">
+
+                    </div>
+
+                    <div class="btns-publishers">
+
+                        <button type="button" class="btn-check" id="btn-save-publisher">
+                            <img src="../../imgs/check.svg" alt="Confirmar">
+
+                            <span data-translation="btn_confirm">
+                                CONFIRMAR
+                            </span>
+                        </button>
+
+                        <button type="button" class="btn-cancel" id="cancel-create">
+                            <img src="../../imgs/cancel.svg" alt="Cancelar">
+
+                            <span data-translation="btn_cancel">
+                                CANCELAR
+                            </span>
+                        </button>
+
+                    </div>
+
                 </div>
+
             </div>
+
         </dialog>
-    </section>
+
+    </main>
+
 </body>
+
 </html>

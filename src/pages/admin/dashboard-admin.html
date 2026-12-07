@@ -1,155 +1,329 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title data-translation="doc_title_dashboard">Dashboard</title>
+
     <link rel="stylesheet" href="../../style/admin/dashboard-admin.css">
-    <title>Dashboard</title>
+    <link rel="stylesheet" href="../../style/theme.css">
+
+    <script src="../../js/admin/dashboard-admin.js" defer></script>
+    <script src="../../js/utils/theme.js" defer></script>
+    <script src="../../js/utils/language.js" defer></script>
 </head>
+
 <body>
+
     <header id="header">
+
         <div class="container-title">
-            <img class="img-book" alt="logo" src="../../imgs/book.svg">
-            <h2 class="title">Biblioteca Dashboard</h2>
+
+            <img class="img-book" src="../../imgs/book.svg" alt="Logo">
+
+            <h2 class="title" data-translation="header_title">
+                Biblioteca Dashboard
+            </h2>
+
             <div class="container-dashboard-header">
+
                 <div class="imgs">
-                    <img src="../../imgs/user-img-ex.jpg" class="img-user" alt="usuário">
-                    <a href="../admin/settings.html"><img src="../../imgs/adjustments.svg" class="img-adjustments" alt="ajustes"></a>
-                    <a href="../login.html"><img src="../../imgs/logout.svg" class="img-logout" alt="sair"></a>
+
+                    <img src="../../imgs/user.svg" class="img-user" alt="Usuário">
+
+                    <a href="../admin/settings.html">
+                        <img src="../../imgs/adjustments.svg" class="img-adjustments" alt="Ajustes">
+                    </a>
+
+                    <a href="../index.html">
+                        <img src="../../imgs/logout.svg" class="img-logout" alt="Sair">
+                    </a>
+
                 </div>
 
-                <div class="text">   
-                    <p>Usuário</p>  <p>Ajustes</p> <p>Sair</p>
+                <div class="text">
+
+                    <p data-translation="nav_user">
+                        Usuário
+                    </p>
+
+                    <p data-translation="nav_settings">
+                        Ajustes
+                    </p>
+
+                    <p data-translation="nav_logout">
+                        Sair
+                    </p>
+
                 </div>
+
             </div>
+
         </div>
+
     </header>
 
-    <section id="body">
-        <article class="container-menu">
-            <button class="btn-publishers"><a href="../admin/list-publishers.html">Editoras</a></button>
-            <button class="btn-books"><a href="../admin/list-books.html">Livros</a></button>
-            <button class="btn-users"><a href="../admin/list-users.html">Usuários</a></button>
-            <button class="btn-rentals"><a href="../admin/list-rentals.html">Aluguéis</a></button>
-            <button class="btn-dashboard">Dashboard</button>
-        </article>
+    <main id="body">
 
-        <article class="container-dashboard-content">
-            <!-- CARDS DE STATUS DE ALUGUÉIS NO TOPO -->
+        <nav class="container-menu">
+
+            <a class="menu-item active" href="../admin/dashboard-admin.html" data-translation="menu_dashboard">
+                Dashboard
+            </a>
+
+            <a class="menu-item" href="../admin/list-users.html" data-translation="menu_users">
+                Usuários
+            </a>
+
+            <a class="menu-item" href="../admin/list-rentals.html" data-translation="menu_rentals">
+                Aluguéis
+            </a>
+
+            <a class="menu-item" href="../admin/list-books.html" data-translation="menu_books">
+                Livros
+            </a>
+
+            <a class="menu-item" href="../admin/list-publishers.html" data-translation="menu_publishers">
+                Editoras
+            </a>
+
+        </nav>
+        <section class="container-dashboard-content">
+
             <div class="container-status-cards">
+
                 <div class="card-status card-green">
-                    <p class="card-title">Quantidade de Aluguéis em Dia:</p>
-                    <h3 class="card-value">275 Aluguéis</h3>
+
+                    <p class="card-title" data-translation="card_ontime">
+                        Quantidade de Aluguéis em Dia:
+                    </p>
+
+                    <h3 class="card-value" id="card-ontime-val">
+                        0 Aluguéis
+                    </h3>
+
                 </div>
 
                 <div class="card-status card-yellow">
-                    <p class="card-title">Quantidade de Aluguéis Perto de Vencer:</p>
-                    <h3 class="card-value">100 Aluguéis</h3>
+
+                    <p class="card-title" data-translation="card_expiring">
+                        Quantidade de Aluguéis Perto de Vencer:
+                    </p>
+
+                    <h3 class="card-value" id="card-expiring-val">
+                        0 Aluguéis
+                    </h3>
+
                 </div>
 
                 <div class="card-status card-red">
-                    <p class="card-title">Quantidade de Aluguéis em Atraso:</p>
-                    <h3 class="card-value">10 Aluguéis</h3>
+
+                    <p class="card-title" data-translation="card_late">
+                        Quantidade de Aluguéis em Atraso:
+                    </p>
+
+                    <h3 class="card-value" id="card-late-val">
+                        0 Aluguéis
+                    </h3>
+
                 </div>
+
             </div>
 
-            <!-- GRID PRINCIPAL DE INFORMAÇÕES -->
             <div class="dashboard-grid">
-                <!-- COLUNA ESQUERDA -->
+
                 <div class="dashboard-col">
-                    <!-- ÚLTIMOS LIVROS ALUGADOS -->
+
                     <div class="dashboard-box">
-                        <div class="box-header">Últimos Livros Alugados</div>
-                        <div class="box-content">
-                            <ol class="list-rented-books">
-                                <li>1. O Diário de Anne Frank</li>
-                                <li>2. Harry Potter (J.K. Rowling)</li>
-                                <li>3. O Senhor dos Anéis (J.R.R. Tolkien)</li>
-                                <li>4. Dom Quixote (Miguel de Cervantes)</li>
-                                <li>5. O Pequeno Príncipe (Antoine de Saint-Exupéry)</li>
-                            </ol>
+
+                        <div class="box-header" data-translation="box_latest_rentals">
+                            Últimos Livros Alugados
                         </div>
+
+                        <div class="box-content">
+
+                            <ol class="list-rented-books" id="latest-rentals-list">
+                                <li>Nenhum aluguel registrado</li>
+                            </ol>
+
+                        </div>
+
                     </div>
 
-                    <!-- QUANTITATIVOS GLOBAIS -->
                     <div class="dashboard-box">
-                        <div class="box-header">Quantitativos Globais</div>
-                        <div class="box-content">
-                            <div class="table-globals">
-                                <div class="row-global">
-                                    <span>Aluguéis Realizados</span>
-                                    <span>128</span>
-                                </div>
-                                <hr>
-                                <div class="row-global">
-                                    <span>Livros Cadastrados</span>
-                                    <span>324</span>
-                                </div>
-                                <hr>
-                                <div class="row-global">
-                                    <span>Editoras Cadastradas</span>
-                                    <span>28</span>
-                                </div>
-                            </div>
+
+                        <div class="box-header" data-translation="box_globals">
+                            Quantitativos Globais
                         </div>
+
+                        <div class="box-content">
+
+                            <div class="table-globals">
+
+                                <div class="row-global">
+
+                                    <span data-translation="global_rentals">
+                                        Aluguéis Realizados
+                                    </span>
+
+                                    <span id="global-rentals-count">
+                                        0
+                                    </span>
+
+                                </div>
+
+                                <hr>
+
+                                <div class="row-global">
+
+                                    <span data-translation="global_books">
+                                        Livros Cadastrados
+                                    </span>
+
+                                    <span id="global-books-count">
+                                        0
+                                    </span>
+
+                                </div>
+
+                                <hr>
+
+                                <div class="row-global">
+
+                                    <span data-translation="global_publishers">
+                                        Editoras Cadastradas
+                                    </span>
+
+                                    <span id="global-publishers-count">
+                                        0
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
                     </div>
+
                 </div>
 
-                <!-- COLUNA DIREITA -->
                 <div class="dashboard-col">
-                    <!-- QUANTIDADE DE LIVROS ALUGADOS -->
+
                     <div class="dashboard-box">
-                        <div class="box-header">Quantidade de Livros Alugados</div>
+
+                        <div class="box-header" data-translation="box_qty_books">
+                            Quantidade de Livros Alugados
+                        </div>
+
                         <div class="box-content">
-                            <div class="list-quantities">
+
+                            <div class="list-quantities" id="top-rented-books-list">
+
                                 <div class="item-qty">
-                                    <span>1. O Diário de Anne Frank</span>
-                                    <span>qtd. 300</span>
+
+                                    <span>
+                                        Nenhum aluguel computado
+                                    </span>
+
+                                    <span>
+                                        qtd. 0
+                                    </span>
+
                                 </div>
-                                <div class="item-qty">
-                                    <span>2. Harry Potter (J.K. Rowling)</span>
-                                    <span>qtd. 250</span>
-                                </div>
-                                <div class="item-qty">
-                                    <span>3. O Senhor dos Anéis (J.R.R. Tolkien)</span>
-                                    <span>qtd. 200</span>
-                                </div>
+
                             </div>
+
                             <div class="carousel-dots">
+
                                 <span>&lt;</span>
+
                                 <div class="dots">
                                     <i class="dot active"></i>
                                     <i class="dot"></i>
                                     <i class="dot"></i>
-                                    <i class="dot"></i>
-                                    <i class="dot"></i>
-                                    <i class="dot"></i>
-                                    <i class="dot"></i>
-                                    <i class="dot"></i>
                                 </div>
+
                                 <span>&gt;</span>
+
                             </div>
+
                         </div>
+
                     </div>
 
-                    <!-- LIVRO MAIS ALUGADO -->
                     <div class="dashboard-box">
-                        <div class="box-header">Livro Mais Alugado</div>
-                        <div class="box-content most-rented-content">
-                            <div class="book-info-text">
-                                <p><strong>Título do Livro:</strong> O Menino do Pijama Listrado</p>
-                                <p><strong>Editora:</strong> Seguinte</p>
-                                <p><strong>Data de Lançamento:</strong> 5 de janeiro de 2006</p>
-                                <p><strong>Quantidade:</strong> 100</p>
-                            </div>
-                            <div class="book-cover">
-                                <img src="../../imgs/book-cover-ex.jpg" alt="Capa do livro" onerror="this.src='../../imgs/book.svg'">
-                            </div>
+
+                        <div class="box-header" data-translation="box_most_rented">
+                            Livro Mais Alugado
                         </div>
+
+                        <div class="box-content most-rented-content" id="most-rented-container">
+
+                            <div class="book-info-text">
+
+                                <p>
+                                    <strong data-translation="label_book_title">
+                                        Título do Livro:
+                                    </strong>
+
+                                    <span id="most-rented-title">
+                                        -
+                                    </span>
+                                </p>
+
+                                <p>
+                                    <strong data-translation="label_publisher">
+                                        Editora:
+                                    </strong>
+
+                                    <span id="most-rented-publisher">
+                                        -
+                                    </span>
+                                </p>
+
+                                <p>
+                                    <strong data-translation="label_release_date">
+                                        Data de Lançamento:
+                                    </strong>
+
+                                    <span id="most-rented-release">
+                                        -
+                                    </span>
+                                </p>
+
+                                <p>
+                                    <strong data-translation="label_quantity">
+                                        Quantidade:
+                                    </strong>
+
+                                    <span id="most-rented-quantity">
+                                        0
+                                    </span>
+                                </p>
+
+                            </div>
+
+                            <div class="book-cover">
+
+                                <img src="../../imgs/book-cover-ex.jpg" alt="Capa do livro">
+
+                            </div>
+
+                        </div>
+
                     </div>
+
                 </div>
+
             </div>
-        </article>
-    </section>
+
+        </section>
+
+    </main>
+
 </body>
+
 </html>
