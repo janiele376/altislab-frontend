@@ -51,10 +51,16 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
+<<<<<<< HEAD
+    padding: 1.25rem;
+    margin-top: -6rem;
+    box-sizing: border-box;
+=======
     background-color: var(--bg-card, #DBC2B0);
     color: var(--text-main, #55463C);
     border: 1px solid var(--border-color, transparent);
     border-radius: 1.875rem;
+>>>>>>> origin/develop
 }
 
 .container-title-img-form {
@@ -116,6 +122,59 @@ body {
     background-color: transparent;
     cursor: pointer;
 }
+<<<<<<< HEAD
+.container-profile .container-btns .btn-profile{
+    background-color: #55463C;
+    color: white;
+    border: 0.125rem solid #55463C;
+    border-top-left-radius: 5rem;
+    border-bottom-left-radius: 5rem;
+    width: 10rem;
+    height: 2rem;
+}
+.container-profile .container-btns .btn-accessibility{
+    background-color: #DBC2B0;
+    color: #55463C;
+    border: 0.125rem solid #55463C;
+    border-top-right-radius: 5rem;
+    border-bottom-right-radius: 5rem;
+    width: 10rem;
+    height: 2rem;
+}
+.container-profile .container-btns .btn-accessibility:hover{
+    background-color: #9a7b66;
+    color: #55463C;
+    border: 0.125rem solid #55463C;
+    border-top-right-radius: 5rem;
+    border-bottom-right-radius: 5rem;
+    width: 10rem;
+    height: 2rem;
+}
+.container-profile .line{
+    width: 20rem;
+    height: 0.095rem;
+    border-color: #55463C;
+    background-color: #55463C;
+    margin-bottom: 1.0rem;
+    margin-top: 1.0rem;
+}
+.container-profile .container-imgs-info-profile .info-profile{
+    padding-top: 0.2rem;
+}
+.container-profile .container-imgs-info-profile .info-profile p{
+    padding-bottom: 0.3rem;
+    padding-top: 1rem;
+    color: #55463C;
+    box-sizing: border-box;
+    margin-left: 1rem;
+    text-align: left;
+}
+.container-profile .container-imgs-info-profile{
+    display: flex;
+    box-sizing: border-box;
+    margin-left: 1rem;
+=======
+>>>>>>> origin/develop
 
 .wrapper-avatar-change .img-user {
     width: 100%;
@@ -299,6 +358,13 @@ body {
     cursor: pointer;
     transition: opacity 0.2s;
 }
+<<<<<<< HEAD
+.container-profile .container-btns-end .btn-confirm:hover{
+    color: white;
+    background-color: #9a7b66;
+    border: solid #55463C;
+    border-radius: 5rem;
+=======
 
 .btn-confirm {
     border: 1px solid var(--btn-primary-border, #55463C);
@@ -393,6 +459,7 @@ body {
     cursor: pointer;
     font-weight: 500;
     transition: opacity 0.2s;
+>>>>>>> origin/develop
 }
 
 .btn-send-support {
@@ -400,11 +467,19 @@ body {
     background-color: var(--btn-primary-bg, #55463C);
     color: var(--btn-primary-text, #FFF);
 }
+<<<<<<< HEAD
+.container-profile .container-btns-end .btn-cancel:hover{
+    color: #55463C;
+    background-color: #9a7b66;
+    border: solid #55463C;
+    border-radius: 5rem;
+=======
 
 .btn-close-modal {
     border: 1px solid var(--border-color, #55463C);
     background-color: var(--btn-secondary-bg, #DBC2B0);
     color: var(--btn-secondary-text, #55463C);
+>>>>>>> origin/develop
 }
 
 .btn-send-support:hover,

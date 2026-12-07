@@ -51,10 +51,16 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
+<<<<<<< HEAD
+    padding: 1.25rem;
+    margin-top: -2.5rem;
+    box-sizing: border-box;
+=======
     background-color: var(--bg-card, #DBC2B0);
     color: var(--text-main, #55463C);
     border: 1px solid var(--border-color, transparent);
     border-radius: 1.875rem;
+>>>>>>> origin/develop
 }
 
 .container-title-img-form {
@@ -139,10 +145,23 @@ body {
     background-color: var(--btn-secondary-bg, #DBC2B0);
     color: var(--btn-secondary-text, #55463C);
 }
+<<<<<<< HEAD
+.container-profile .container-btns .btn-accessibility:hover{
+    background-color: #9a7b66;
+    color: #55463C;
+    border: 0.125rem solid #55463C;
+    border-top-right-radius: 5rem;
+    border-bottom-right-radius: 5rem;
+    width: 10rem;
+    height: 2rem;
+    opacity: 0.5;
+    cursor: pointer;
+=======
 
 .btn-profile:hover,
 .btn-accessibility:hover {
     opacity: 0.8;
+>>>>>>> origin/develop
 }
 
 .container-img-profile {
@@ -227,9 +246,22 @@ body {
     cursor: pointer;
     transition: opacity 0.2s;
 }
+<<<<<<< HEAD
+.container-profile .edit-info:hover{
+    background-color: #9a7b66;
+    color: white;
+    border: 0.125rem solid #55463C;
+    border-radius: 5rem;
+    width: 10rem;
+    height: 2rem;
+    margin-left: 10rem;
+    opacity: 0.5;
+    cursor: pointer;
+=======
 
 .edit-info:hover {
     opacity: 0.8;
+>>>>>>> origin/develop
 }
 
 .edit-info .edit-figure {
@@ -237,6 +269,8 @@ body {
     height: 1rem;
     object-fit: contain;
 }
+<<<<<<< HEAD
+=======
 
 @media (max-width: 600px) {
     #header {
@@ -299,3 +333,4 @@ body {
         min-height: 2.5rem;
     }
 }
+>>>>>>> origin/develop

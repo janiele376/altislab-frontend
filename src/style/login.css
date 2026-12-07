@@ -93,6 +93,28 @@ body.dark-mode #body {
 .container-form .title-form {
     display: flex;
     flex-direction: column;
+<<<<<<< HEAD
+    gap: 1.6875rem;
+    padding-top: 2.0625rem;
+    padding-right: 0.1875rem;
+    box-sizing: border-box;
+}
+.container-form .forgout-password{
+    padding-bottom: 1.875rem;
+    padding-left: 6.25rem;
+    padding-top: 0.1875rem;
+    box-sizing: border-box;
+}
+.container-form .forgout-password a{
+    color: #55463C;
+}
+.container-form .forgout-password a:hover{
+    color: #9a7b66;
+}
+.container-form .btns{
+    display: block;
+=======
+>>>>>>> origin/develop
     align-items: center;
     gap: 0.5rem;
     margin-bottom: 1rem;
@@ -128,6 +150,24 @@ body.dark-mode #body {
     display: flex;
     flex-direction: column;
 }
+<<<<<<< HEAD
+.container-form .btns button{
+    width: 12.5rem;
+    height: 1.875rem;
+    border-radius: 0.625rem;
+    border: 2px solid #55463C;
+    font-weight: bold;
+    background-color: #55463C;
+    color: white;
+    cursor: pointer;
+}
+.container-form .btns button:hover{
+    width: 12.5rem;
+    height: 1.875rem;
+    border-radius: 0.625rem;
+    border: 0.125rem solid #55463C;
+    background-color: #9a7b66;
+=======
 
 .info p {
     margin-bottom: 0.4rem;
@@ -202,6 +242,7 @@ body.dark-mode #body {
     width: 13rem;
     height: 2rem;
     border-radius: 0.625rem;
+>>>>>>> origin/develop
     font-weight: bold;
     cursor: pointer;
 }
@@ -211,11 +252,19 @@ body.dark-mode #body {
     background-color: var(--btn-primary-bg, #55463C);
     color: var(--btn-primary-text, white);
 }
+<<<<<<< HEAD
+.container-form .btns .btn-register{
+    background-color: #DBC2B0;
+    color: #55463C;
+    opacity: 0.5;
+    cursor: pointer;
+=======
 
 .btn-register {
     border: 2px solid var(--border-color, #55463C);
     background-color: var(--btn-secondary-bg, #DBC2B0);
     color: var(--btn-secondary-text, #55463C);
+>>>>>>> origin/develop
 }
 
 .btn-login:hover,
