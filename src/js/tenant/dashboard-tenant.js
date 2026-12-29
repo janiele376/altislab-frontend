@@ -16,6 +16,12 @@ let mostRentedPublisher = document.querySelector("#most-rented-publisher")
 let mostRentedRelease = document.querySelector("#most-rented-release")
 let mostRentedQuantity = document.querySelector("#most-rented-quantity")
 
+const situations = {
+    ontime: { label: "EM DIA", tag: "tag-green", color: "#2E7D32" },
+    warning: { label: "PERTO DE VENCER", tag: "tag-yellow", color: "#E67E22" },
+    late: { label: "ATRASADO", tag: "tag-red", color: "#C0392B" }
+}
+
 const userLogged = usuarios.find(function (user) {
     return user.id === userLoggedId
 })
@@ -25,9 +31,12 @@ if (!userLogged) {
 }
 else {
     loadUser()
+    showSummary()
+    showMonthlyChart()
     showLatestRentals()
     showRentalStatus()
     showAvailableBooks()
+    showPopularBooks()
     showMostRentedBook()
 }
 
@@ -72,7 +81,7 @@ function showLatestRentals() {
         let item = document.createElement("li")
 
         item.textContent =
-            rental.bookName + " - " + rental.startDate
+            rental.bookName + " - " + formatDate(rental.startDate)
 
         latestRentalsList.appendChild(item)
     })
@@ -82,57 +91,28 @@ function showRentalStatus() {
 
     statusTable.innerHTML = ""
 
-    let activeRentals = rentals.filter(function (rental) {
-        return rental.userId === userLoggedId &&
-            rental.status !== "Inativo"
-    })
+    const activeRentals = getActiveRentals()
 
     if (activeRentals.length === 0) {
-
-        let row = document.createElement("div")
-        row.classList.add("status-row")
-
-        let text = document.createElement("span")
-        text.textContent = "Nenhum aluguel ativo"
-
-        row.appendChild(text)
-
-        statusTable.appendChild(row)
-
+        statusTable.appendChild(createElement("p", "", "Nenhum aluguel ativo"))
         return
     }
 
     activeRentals.forEach(function (rental) {
+        const situation = getSituation(rental)
 
-        let row = document.createElement("div")
-        row.classList.add("status-row")
+        const row = createElement("div", "status-row")
+        const info = createElement("div", "")
 
-        let bookName = document.createElement("span")
-        bookName.textContent = rental.bookName
+        info.appendChild(createElement("strong", "", rental.bookName))
+        info.appendChild(createElement(
+            "p",
+            "",
+            `Devolver em ${formatDate(rental.dueDate)} (${describeDays(rental.dueDate)})`
+        ))
 
-        let dueDate = document.createElement("span")
-        dueDate.textContent = rental.dueDate
-
-        let status = document.createElement("span")
-
-        let daysRemaining = calculateDaysRemaining(rental.dueDate)
-
-        if (daysRemaining < 0) {
-            status.textContent = "ATRASADO"
-            status.classList.add("badge-red")
-        }
-        else if (daysRemaining <= 3) {
-            status.textContent = "PERTO DE VENCER"
-            status.classList.add("badge-yellow")
-        }
-        else {
-            status.textContent = "EM DIA"
-            status.classList.add("badge-green")
-        }
-
-        row.appendChild(bookName)
-        row.appendChild(dueDate)
-        row.appendChild(status)
+        row.appendChild(info)
+        row.appendChild(createElement("span", "status-tag " + situation.tag, situation.label))
 
         statusTable.appendChild(row)
     })
@@ -223,6 +203,10 @@ function showMostRentedBook() {
     }
 
     mostRentedTitle.textContent = book.name
+
+    if (book.image) {
+        document.querySelector(".book-cover img").src = book.image
+    }
     mostRentedPublisher.textContent = book.publisherName
     mostRentedRelease.textContent = book.releaseDate
     mostRentedQuantity.textContent = mostRented.quantity
@@ -230,14 +214,225 @@ function showMostRentedBook() {
 
 function calculateDaysRemaining(dueDate) {
 
-    let today = new Date()
-    let rentalDueDate = new Date(dueDate + "T00:00:00")
+    const today = new Date()
+    today.setHours(0, 0, 0, 0)
 
-    let difference = rentalDueDate - today
+    return Math.round((parseDate(dueDate) - today) / (1000 * 60 * 60 * 24))
+}
 
-    let daysRemaining = Math.ceil(
-        difference / (1000 * 60 * 60 * 24)
-    )
+function getActiveRentals() {
+    return rentals
+        .filter(function (rental) {
+            return rental.userId === userLoggedId && rental.status !== "Inativo"
+        })
+        .sort(function (a, b) {
+            return calculateDaysRemaining(a.dueDate) - calculateDaysRemaining(b.dueDate)
+        })
+}
 
-    return daysRemaining
+function getSituation(rental) {
+    const days = calculateDaysRemaining(rental.dueDate)
+
+    if (days < 0) {
+        return situations.late
+    }
+
+    if (days <= 3) {
+        return situations.warning
+    }
+
+    return situations.ontime
+}
+
+function describeDays(dueDate) {
+    const days = calculateDaysRemaining(dueDate)
+    const word = Math.abs(days) === 1 ? "dia" : "dias"
+
+    if (days < 0) {
+        return `atrasado há ${-days} ${word}`
+    }
+
+    if (days === 0) {
+        return "vence hoje"
+    }
+
+    return `faltam ${days} ${word}`
+}
+
+function createElement(tag, className, text) {
+    const element = document.createElement(tag)
+
+    if (className) {
+        element.className = className
+    }
+
+    if (text !== undefined) {
+        element.textContent = text
+    }
+
+    return element
+}
+
+function showSummary() {
+    const active = getActiveRentals()
+
+    const groups = Object.values(situations).map(function (situation) {
+        return {
+            ...situation,
+            total: active.filter(function (rental) {
+                return getSituation(rental) === situation
+            }).length
+        }
+    })
+
+    document.querySelector("#stat-active").textContent = active.length
+    document.querySelector("#stat-warning").textContent = groups[1].total
+    document.querySelector("#stat-late").textContent = groups[2].total
+    document.querySelector("#stat-total").textContent = rentals.filter(function (rental) {
+        return rental.userId === userLoggedId
+    }).length
+
+    const nextDue = document.querySelector("#next-due")
+
+    if (active.length === 0) {
+        nextDue.textContent = "Você não tem devoluções pendentes. Que tal escolher um novo livro?"
+    }
+    else {
+        const first = active[0]
+        const situation = getSituation(first)
+
+        nextDue.textContent = `Próxima devolução: ${first.bookName}, ${formatDate(first.dueDate)} (${describeDays(first.dueDate)})`
+
+        if (situation === situations.late) {
+            nextDue.classList.add("late")
+        }
+        else if (situation === situations.warning) {
+            nextDue.classList.add("warning")
+        }
+    }
+
+    const donut = document.querySelector("#status-donut")
+    const legend = document.querySelector("#status-legend")
+
+    document.querySelector("#donut-total").textContent = active.length
+    legend.innerHTML = ""
+
+    let start = 0
+    const slices = []
+
+    groups.forEach(function (group) {
+        const item = createElement("li", "")
+        const color = createElement("span", "legend-color")
+
+        color.style.backgroundColor = group.color
+
+        item.appendChild(color)
+        item.appendChild(createElement("span", "", `${group.label}: ${group.total}`))
+        legend.appendChild(item)
+
+        if (group.total > 0) {
+            const end = start + (group.total / active.length) * 100
+            slices.push(`${group.color} ${start}% ${end}%`)
+            start = end
+        }
+    })
+
+    donut.style.background = slices.length > 0
+        ? `conic-gradient(${slices.join(", ")})`
+        : "var(--bg-page, #E9E4DE)"
+}
+
+function showMonthlyChart() {
+    const chart = document.querySelector("#monthly-chart")
+    const today = new Date()
+    const months = []
+
+    for (let i = 5; i >= 0; i--) {
+        const date = new Date(today.getFullYear(), today.getMonth() - i, 1)
+
+        const total = rentals.filter(function (rental) {
+            const start = parseDate(rental.startDate)
+
+            return rental.userId === userLoggedId &&
+                start.getFullYear() === date.getFullYear() &&
+                start.getMonth() === date.getMonth()
+        }).length
+
+        months.push({
+            name: date.toLocaleDateString("pt-BR", { month: "short" }).replace(".", ""),
+            total: total
+        })
+    }
+
+    const max = Math.max(1, ...months.map(month => month.total))
+
+    chart.innerHTML = ""
+
+    months.forEach(function (month) {
+        const column = createElement("div", "column")
+        const track = createElement("div", "column-track")
+        const fill = createElement("div", "column-fill")
+
+        column.title = `${month.name}: ${month.total} aluguel(éis)`
+        fill.style.height = `${(month.total / max) * 100}%`
+        track.appendChild(fill)
+
+        column.appendChild(createElement("strong", "", month.total))
+        column.appendChild(track)
+        column.appendChild(createElement("span", "", month.name))
+
+        chart.appendChild(column)
+    })
+}
+
+function showPopularBooks() {
+    const chart = document.querySelector("#popular-chart")
+    const totals = {}
+
+    rentals.forEach(function (rental) {
+        totals[rental.bookName] = (totals[rental.bookName] || 0) + 1
+    })
+
+    const top = Object.entries(totals)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 5)
+
+    chart.innerHTML = ""
+
+    if (top.length === 0) {
+        chart.appendChild(createElement("p", "", "Nenhum aluguel realizado"))
+        return
+    }
+
+    top.forEach(function ([name, total]) {
+        const item = createElement("div", "")
+        const header = createElement("div", "bar-header")
+        const fill = createElement("div", "bar-fill")
+
+        item.title = `${name}: ${total} aluguel(éis)`
+        header.appendChild(createElement("span", "", name))
+        header.appendChild(createElement("strong", "", total))
+        fill.style.width = `${(total / top[0][1]) * 100}%`
+
+        item.appendChild(header)
+        item.appendChild(fill)
+        chart.appendChild(item)
+    })
+}
+
+function parseDate(value) {
+    const text = String(value || "")
+
+    if (text.includes("/")) {
+        const [day, month, year] = text.split("/").map(Number)
+        return new Date(year, month - 1, day)
+    }
+
+    return new Date(text.slice(0, 10) + "T00:00:00")
+}
+
+function formatDate(value) {
+    const date = parseDate(value)
+
+    return isNaN(date) ? "-" : date.toLocaleDateString("pt-BR")
 }

@@ -537,41 +537,32 @@ const translations = {
         location_3: "Calle Norte Europeo, 110 - Vale Central"
     }
 };
-const saveLanguage = localStorage.getItem("language")
+
+const saveLanguage = localStorage.getItem("language") || "pt"
 const selectLanguage = document.querySelector(".select-language")
 
 function changeLanguage(language) {
-
     const elements = document.querySelectorAll("[data-translation]")
 
     elements.forEach(function (element) {
-
         const chave = element.dataset.translation
 
-        if (language == "en") {
-            element.textContent = translations.en[chave]
-        }
-
-        if (language == "es") {
-            element.textContent = translations.es[chave]
-        }
-
-        if (language == "pt") {
-            element.textContent = translations.pt[chave]
+        if (translations[language] && translations[language][chave]) {
+            element.textContent = translations[language][chave]
         }
     })
 }
 
 changeLanguage(saveLanguage)
 
-selectLanguage.value = saveLanguage
+if (selectLanguage) {
+    selectLanguage.value = saveLanguage
 
-selectLanguage.addEventListener("change", function () {
+    selectLanguage.addEventListener("change", function () {
+        const language = selectLanguage.value
 
-    const language = selectLanguage.value
+        localStorage.setItem("language", language)
 
-    localStorage.setItem("language", language)
-
-    changeLanguage(language)
-
-})
+        changeLanguage(language)
+    })
+}

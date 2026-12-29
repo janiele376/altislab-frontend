@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script>
+    if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.classList.add("dark-mode");
+    }
+    </script>
+
+    <title data-translation="doc_title_users">Usuários</title>
+
+    <link rel="stylesheet" href="../../style/admin/users.css">
+    <link rel="stylesheet" href="../../style/theme.css">
+
+    <script src="../../js/utils/masks.js" defer></script>
+    <script type="module" src="../../js/admin/users.js"></script>
+    <script src="../../js/utils/theme.js" defer></script>
+    <script src="../../js/utils/language.js" defer></script>
+</head>
+
+<body>
+
+    <header id="header">
+
+        <div class="container-title">
+
+            <img class="img-book" src="../../imgs/book.svg" alt="Logo">
+
+            <h2 class="title" data-translation="header_title_users">
+                Biblioteca Usuários
+            </h2>
+
+            <div class="container-dashboard-header">
+
+                <div class="imgs">
+
+                    <img src="../../imgs/user.svg" class="img-user" alt="Usuário">
+
+                    <a href="../admin/settings.html">
+                        <img src="../../imgs/adjustments.svg" class="img-adjustments" alt="Ajustes">
+                    </a>
+
+                </div>
+
+                <div class="text">
+                    <p data-translation="nav_user">Usuário</p>
+                    <p data-translation="nav_settings">Ajustes</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main id="body">
+
+        <nav class="container-menu">
+
+            <a class="menu-item" href="../admin/dashboard-admin.html" data-translation="menu_dashboard">
+                Dashboard
+            </a>
+
+            <a class="menu-item active" href="../admin/users.html" data-translation="menu_users">
+                Usuários
+            </a>
+
+            <a class="menu-item" href="../admin/rentals.html" data-translation="menu_rentals">
+                Aluguéis
+            </a>
+
+            <a class="menu-item" href="../admin/books.html" data-translation="menu_books">
+                Livros
+            </a>
+
+            <a class="menu-item" href="../admin/publishers.html" data-translation="menu_publishers">
+                Editoras
+            </a>
+
+        </nav>
+
+        <section class="container-users">
+
+            <div class="container-list">
+
+                <div class="container-search">
+
+                    <input
+                        type="text"
+                        id="input-search"
+                        class="input-search"
+                        placeholder="Pesquisar por ID, nome, CPF, e-mail, telefone, endereço..."
+                        data-translation-placeholder="placeholder_search_users"
+                    >
+
+                    <img src="../../imgs/filters.svg" id="btn-filter" alt="Filtros" title="Filtros">
+
+                    <img
+                        src="../../imgs/search.svg"
+                        alt="Pesquisar"
+                        id="btn-search"
+                    >
+
+                    <div id="filter-dropdown" class="filter-dropdown">
+
+                        <div class="filter-group">
+
+                            <label for="filter-rental">Aluguéis:</label>
+
+                            <select id="filter-rental">
+                                <option value="todos">Todos</option>
+                                <option value="ativo">Com aluguel ativo</option>
+                                <option value="atrasado">Com atraso</option>
+                                <option value="sem">Sem aluguel ativo</option>
+                            </select>
+
+                        </div>
+
+                        <div class="filter-group">
+
+                            <label for="filter-city">Cidade:</label>
+
+                            <select id="filter-city">
+                                <option value="">Todas</option>
+                            </select>
+
+                        </div>
+
+                        <div class="filter-group">
+
+                            <label for="filter-sort">Ordenar por:</label>
+
+                            <select id="filter-sort">
+                                <option value="cadastro">Ordem de cadastro</option>
+                                <option value="recentes">Mais recentes</option>
+                                <option value="nome">Nome (A-Z)</option>
+                                <option value="nome-desc">Nome (Z-A)</option>
+                            </select>
+
+                        </div>
+
+                        <div class="filter-actions">
+
+                            <button type="button" id="btn-clear-filter">Limpar</button>
+
+                            <button type="button" id="btn-apply-filter">Aplicar</button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <hr class="line-search">
+
+                <div class="container-table-info">
+
+                    <h3 data-translation="col_user_id">
+                        ID
+                    </h3>
+
+                    <h3 data-translation="col_user_name">
+                        Nome do Usuário
+                    </h3>
+
+                    <h3 data-translation="col_cpf">
+                        CPF
+                    </h3>
+
+                    <h3 data-translation="col_birth_date">
+                        Data de Nasc.
+                    </h3>
+
+                    <h3 data-translation="col_address">
+                        Endereço
+                    </h3>
+
+                    <h3 class="action" data-translation="col_actions">
+                        Ações
+                    </h3>
+
+                </div>
+
+                <hr class="line-header-divider">
+
+                <div id="users-list"></div>
+
+                <div class="btn-next-page">
+
+                    <button type="button" class="btn-prev" id="btn-prev">
+                        <img src="../../imgs/arrow_next_left.svg" alt="Página anterior">
+                    </button>
+
+                    <p>
+                        <span id="current-page">1</span>
+                        de
+                        <span id="total-pages">1</span>
+                    </p>
+
+                    <button type="button" class="btn-next" id="btn-next">
+                        <img src="../../imgs/arrow_next_right.svg" alt="Próxima página">
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <dialog id="modal-edit-user">
+
+            <div class="container-edit-user">
+
+                <div class="edit-user-header">
+
+                    <button type="button" id="close-edit-user" class="btn-back-modal">
+                        <img src="../../imgs/back-arrow.svg" alt="Voltar">
+                    </button>
+
+                    <h2>Editar Usuário</h2>
+
+                </div>
+
+                <div class="edit-user-form">
+
+                    <div class="input-group">
+
+                        <label for="edit-name">
+                            Nome Completo:
+                        </label>
+
+                        <input type="text" id="edit-name" placeholder="Ex.: Maria da Silva">
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label for="edit-email">
+                            E-mail:
+                        </label>
+
+                        <input type="email" id="edit-email" placeholder="email@email.com">
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label for="edit-phone">
+                            Telefone:
+                        </label>
+
+                        <input type="tel" id="edit-phone" placeholder="(00) 90000-0000">
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label for="edit-cpf">
+                            CPF:
+                        </label>
+
+                        <input type="text" id="edit-cpf" placeholder="000.000.000-00">
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label for="edit-birth">
+                            Data de Nascimento:
+                        </label>
+
+                        <input type="date" id="edit-birth">
+
+                    </div>
+
+                    <p class="current-address" id="current-address"></p>
+
+                    <div class="input-row">
+
+                        <div class="input-group">
+
+                            <label for="edit-cep">CEP:</label>
+
+                            <input id="edit-cep" type="text" placeholder="00000-000" maxlength="9" inputmode="numeric">
+
+                        </div>
+
+                        <div class="input-group">
+
+                            <label for="edit-city-state">Cidade-Estado:</label>
+
+                            <input id="edit-city-state" type="text" placeholder="Ex.: São Paulo-SP">
+
+                        </div>
+
+                    </div>
+
+                    <div class="input-row street-row">
+
+                        <div class="input-group">
+
+                            <label for="edit-street">Logradouro:</label>
+
+                            <input id="edit-street" type="text" placeholder="Ex.: Rua das Flores">
+
+                        </div>
+
+                        <div class="input-group">
+
+                            <label for="edit-number">Número:</label>
+
+                            <input id="edit-number" type="text" placeholder="Ex.: 123">
+
+                        </div>
+
+                    </div>
+
+                    <div class="input-row">
+
+                        <div class="input-group">
+
+                            <label for="edit-district">Bairro:</label>
+
+                            <input id="edit-district" type="text" placeholder="Ex.: Centro">
+
+                        </div>
+
+                        <div class="input-group">
+
+                            <label for="edit-complement">Complemento:</label>
+
+                            <input id="edit-complement" type="text" placeholder="Opcional">
+
+                        </div>
+
+                    </div>
+
+                    <input type="hidden" id="edit-address">
+
+                    <div class="edit-user-buttons">
+
+                        <button type="button" class="btn-cancel" id="cancel-edit-user">
+                            CANCELAR
+                        </button>
+
+                        <button type="button" class="btn-save" id="save-edit-user">
+                            SALVAR
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+        </dialog>
+    </main>
+</body>
+</html>

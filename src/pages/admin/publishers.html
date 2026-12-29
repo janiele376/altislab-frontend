@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script>
+    if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.classList.add("dark-mode");
+    }
+    </script>
+
+    <title data-translation="doc_title_publishers">Editoras</title>
+
+    <link rel="stylesheet" href="../../style/admin/publishers.css">
+    <link rel="stylesheet" href="../../style/theme.css">
+
+    <script src="../../js/utils/masks.js" defer></script>
+    <script type="module" src="../../js/admin/publishers.js"></script>
+    <script src="../../js/utils/theme.js" defer></script>
+    <script src="../../js/utils/language.js" defer></script>
+</head>
+
+<body>
+
+    <header id="header">
+
+        <div class="container-title">
+
+            <img class="img-book" src="../../imgs/book.svg" alt="Logo">
+
+            <h2 class="title" data-translation="header_title_publishers">
+                Biblioteca Listar Editoras
+            </h2>
+
+            <div class="container-dashboard-header">
+
+                <div class="imgs">
+
+                    <img src="../../imgs/user.svg" class="img-user" alt="Usuário">
+
+                    <a href="../admin/settings.html">
+                        <img src="../../imgs/adjustments.svg" class="img-adjustments" alt="Ajustes">
+                    </a>
+
+                </div>
+
+                <div class="text">
+                    <p data-translation="nav_user">Usuário</p>
+                    <p data-translation="nav_settings">Ajustes</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main id="body">
+
+        <nav class="container-menu">
+
+            <a class="menu-item" href="../admin/dashboard-admin.html" data-translation="menu_dashboard">
+                Dashboard
+            </a>
+
+            <a class="menu-item" href="../admin/users.html" data-translation="menu_users">
+                Usuários
+            </a>
+
+            <a class="menu-item" href="../admin/rentals.html" data-translation="menu_rentals">
+                Aluguéis
+            </a>
+
+            <a class="menu-item" href="../admin/books.html" data-translation="menu_books">
+                Livros
+            </a>
+
+            <a class="menu-item active" href="../admin/publishers.html" data-translation="menu_publishers">
+                Editoras
+            </a>
+
+        </nav>
+
+        <section class="container-publishers">
+
+            <div class="container-create-publisher">
+
+                <h2 data-translation="title_create_publisher">
+                    Criar Editora
+                </h2>
+
+                <button type="button" class="btn-create-publisher" id="open-modal-create"
+                    data-translation="btn_new_publisher">
+                    + Nova Editora
+                </button>
+
+            </div>
+
+            <div class="container-list">
+
+
+<div class="container-search">
+
+    <input
+        type="text"
+        id="input-search"
+        class="input-search"
+        placeholder="Pesquisar qualquer informação..."
+        data-translation-placeholder="placeholder_search_publisher"
+    >
+
+    <button type="button" id="btn-filter" class="btn-filter" title="Mostrar filtros">
+        <img src="../../imgs/filters.svg" alt="Filtros">
+    </button>
+
+    <button type="button" id="btn-search" class="btn-search" title="Pesquisar">
+        <img src="../../imgs/search.svg" alt="Pesquisar">
+    </button>
+
+</div>
+
+<div class="filters-panel" id="filters-panel" hidden>
+
+                    <div class="filters-header">
+                        <h3>Filtros de pesquisa</h3>
+
+                        <button type="button" id="btn-clear-filters">
+                            Limpar filtros
+                        </button>
+                    </div>
+
+                    <div class="filters-grid">
+
+                        <div class="filter-group">
+                            <label for="filter-name">Nome da editora</label>
+                            <input type="text" id="filter-name" placeholder="Nome da editora">
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="filter-city">Cidade / Estado</label>
+                            <input type="text" id="filter-city" placeholder="Ex.: Fortaleza-CE">
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="filter-district">Bairro</label>
+                            <input type="text" id="filter-district" placeholder="Nome do bairro">
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="filter-email">E-mail</label>
+                            <input type="text" id="filter-email" placeholder="E-mail da editora">
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="filter-phone">Telefone</label>
+                            <input type="text" id="filter-phone" placeholder="Telefone da editora">
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="filter-order">Ordenar por nome</label>
+
+                            <select id="filter-order">
+                                <option value="">Padrão</option>
+                                <option value="asc">A – Z</option>
+                                <option value="desc">Z – A</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <hr class="line-search">
+
+                <div class="container-table-info">
+
+                    <h3 data-translation="col_id">
+                        ID
+                    </h3>
+
+                    <h3 data-translation="col_name">
+                        Nome
+                    </h3>
+
+                    <h3 data-translation="col_contact">
+                        E-mail/Telefone
+                    </h3>
+
+                    <h3 data-translation="col_address">
+                        Endereço
+                    </h3>
+
+                    <h3 class="action" data-translation="col_actions">
+                        Ações
+                    </h3>
+
+                </div>
+
+                <hr class="line-header-divider">
+
+                <div id="publishers-list"></div>
+
+                <div class="btn-next-page">
+
+                    <button type="button" class="btn-prev" id="btn-prev">
+                        <img src="../../imgs/arrow_next_left.svg" alt="Página anterior">
+                    </button>
+
+                    <p>
+                        <span id="current-page">1</span>
+                        de
+                        <span id="total-pages">1</span>
+                    </p>
+
+                    <button type="button" class="btn-next" id="btn-next">
+                        <img src="../../imgs/arrow_next_right.svg" alt="Próxima página">
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <dialog id="modal-create">
+
+            <div class="container-create-publishers">
+
+                <div class="container-title-publisher">
+
+                    <button type="button" id="close-modal-create" class="btn-back-modal">
+                        <img src="../../imgs/back-arrow.svg" class="img-publisher-form" alt="Voltar">
+                    </button>
+
+                    <h2 class="title-publisher-form" id="modal-publisher-title"
+                        data-translation="modal_create_publisher_title">
+                        Criar Editora
+                    </h2>
+
+                </div>
+
+                <div class="container-form">
+
+                    <div class="input-group">
+
+                        <label for="publisher-name" data-translation="label_form_publisher_name">
+                            Nome da Editora:
+                        </label>
+
+                        <input class="publisher-name" id="publisher-name" type="text" placeholder="Editora Lux">
+
+                    </div>
+
+                    <div class="input-row">
+
+                        <div class="input-group">
+
+                            <label for="publisher-cnpj" data-translation="label_form_publisher_cnpj">
+                                CNPJ da Editora:
+                            </label>
+
+                            <input class="publisher-cnpj" id="publisher-cnpj" type="text" placeholder="00.000.000/0000-00">
+
+                        </div>
+
+                        <div class="input-group">
+
+                            <label for="publisher-phone" data-translation="label_form_phone">
+                                Telefone:
+                            </label>
+
+                            <input class="publisher-phone" id="publisher-phone" type="tel" placeholder="(00) 9 0000-0000">
+
+                        </div>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label for="publisher-email" data-translation="label_form_email">
+                            E-mail:
+                        </label>
+
+                        <input class="publisher-email" id="publisher-email" type="email" placeholder="email@email.com">
+
+                    </div>
+
+                    <div class="input-row">
+
+                        <div class="input-group">
+
+                            <label for="publisher-cep" data-translation="label_form_cep">
+                                CEP:
+                            </label>
+
+                            <input class="publisher-cep" id="publisher-cep" type="text" placeholder="00000-000" maxlength="9" inputmode="numeric"
+                                data-translation-placeholder="placeholder_publisher_cep">
+
+                        </div>
+
+                        <div class="input-group">
+
+                            <label for="publisher-city-state" data-translation="label_form_city_state">
+                                Cidade-Estado:
+                            </label>
+
+                            <input class="publisher-city-state" id="publisher-city-state" type="text" placeholder="Ex.: São Paulo-SP"
+                                data-translation-placeholder="placeholder_publisher_city_state">
+
+                        </div>
+
+                    </div>
+
+                    <div class="input-row street-row">
+
+                        <div class="input-group">
+
+                            <label for="publisher-street" data-translation="label_form_street">
+                                Logradouro:
+                            </label>
+
+                            <input class="publisher-street" id="publisher-street" type="text" placeholder="Ex.: Rua das Flores"
+                                data-translation-placeholder="placeholder_publisher_street">
+
+                        </div>
+
+                        <div class="input-group">
+
+                            <label for="publisher-number" data-translation="label_form_number">
+                                Número:
+                            </label>
+
+                            <input class="publisher-number" id="publisher-number" type="text" placeholder="Ex.: 123"
+                                data-translation-placeholder="placeholder_publisher_number">
+
+                        </div>
+
+                    </div>
+
+                    <div class="input-row">
+
+                        <div class="input-group">
+
+                            <label for="publisher-district" data-translation="label_form_district">
+                                Bairro:
+                            </label>
+
+                            <input class="publisher-district" id="publisher-district" type="text" placeholder="Ex.: Centro"
+                                data-translation-placeholder="placeholder_publisher_district">
+
+                        </div>
+
+                        <div class="input-group">
+
+                            <label for="publisher-complement" data-translation="label_form_complement">
+                                Complemento:
+                            </label>
+
+                            <input class="publisher-complement" id="publisher-complement" type="text" placeholder="Ex.: Sala 2 (opcional)"
+                                data-translation-placeholder="placeholder_publisher_complement">
+
+                        </div>
+
+                    </div>
+
+                    <div class="btns-publishers">
+
+                        <button type="button" class="btn-check" id="btn-save-publisher">
+                            <span data-translation="btn_confirm">
+                                CONFIRMAR
+                            </span>
+                        </button>
+
+                        <button type="button" class="btn-cancel" id="cancel-create">
+                            <span data-translation="btn_cancel">
+                                CANCELAR
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </dialog>
+    </main>
+</body>
+</html>

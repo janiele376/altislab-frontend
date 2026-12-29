@@ -97,7 +97,7 @@
 
                     <div class="container-password-input">
 
-                        <input id="input-password" type="password" placeholder="senha" maxlength="8" required
+                        <input id="input-password" type="password" placeholder="senha" maxlength="64" required
                             data-translation-placeholder="placeholder_password">
 
                         <img class="btn-toggle-password" id="toggle-password" src="../imgs/visibility_off.svg"
@@ -110,11 +110,20 @@
             </div>
 
 
-            <div class="forgot-password">
+            <div class="login-options">
 
-                <a href="../pages/forgot-password.html" data-translation="link_forgot_password">
-                    Esqueci a senha
-                </a>
+                <label class="remember-me">
+                    <input type="checkbox" id="remember-me">
+                    <span data-translation="label_remember_me">Lembrar-me</span>
+                </label>
+
+                <div class="forgot-password">
+    
+                    <a href="../pages/forgot-password.html" data-translation="link_forgot_password">
+                        Esqueci a senha
+                    </a>
+    
+                </div>
 
             </div>
 
@@ -230,7 +239,5 @@
         </div>
 
     </footer>
-
 </body>
-
 </html>

@@ -1,53 +1,72 @@
 const usuarios = JSON.parse(localStorage.getItem("usuarios")) || []
 const userLoggedId = Number(localStorage.getItem("userLoggedId"))
 
-let profilePhoto = document.querySelector(".img-user")
-let profileName = document.querySelector("#profile-name")
-let profileEmail = document.querySelector("#profile-email")
-let profilePhone = document.querySelector("#profile-phone")
-let profileBirth = document.querySelector("#profile-birth")
-let profileCpf = document.querySelector("#profile-cpf")
-let profileAddress = document.querySelector("#profile-address")
+const profilePhoto = document.querySelector(".img-user")
+const profileName = document.querySelector("#profile-name")
+const profileEmail = document.querySelector("#profile-email")
+const profilePhone = document.querySelector("#profile-phone")
+const profileBirth = document.querySelector("#profile-birth")
+const profileCpf = document.querySelector("#profile-cpf")
+const profileAddress = document.querySelector("#profile-address")
 
 const userLogged = usuarios.find(function (user) {
-    return user.id === userLoggedId
+    return Number(user.id) === userLoggedId
 })
 
 if (!userLogged) {
     window.location.href = "../index.html"
-}
-else {
+} else {
     showProfile()
+}
+
+function formatAddress(user) {
+
+    if (user.street) {
+
+        const street = [
+            user.street,
+            user.number,
+            user.complement
+        ].filter(Boolean).join(", ")
+
+        return [
+            street,
+            user.district,
+            user.cityState,
+            user.cep
+        ].filter(Boolean).join(", ")
+    }
+
+    return user.local || ""
 }
 
 function showProfile() {
 
-    profileName.textContent = userLogged.name
+    profileName.textContent = userLogged.name || ""
 
-    profileEmail.innerHTML =
-        '<span data-translation="label_email">E-mail: </span> ' +
-        userLogged.email
+    profileEmail.append(
+        document.createTextNode(" " + (userLogged.email || ""))
+    )
 
-    profilePhone.innerHTML =
-        '<span data-translation="label_phone">Telefone: </span> ' +
-        userLogged.phone
+    profilePhone.append(
+        document.createTextNode(" " + (userLogged.phone || ""))
+    )
 
-    profileBirth.innerHTML =
-        '<span data-translation="label_birth_date">Data de Nascimento: </span> ' +
-        userLogged.dateBirth
+    const birthDate = userLogged.dateBirth
+        ? new Date(userLogged.dateBirth + "T00:00:00").toLocaleDateString("pt-BR")
+        : ""
 
-    profileCpf.innerHTML =
-        '<span data-translation="label_cpf">CPF: </span> ' +
-        userLogged.cpf
+    profileBirth.append(
+        document.createTextNode(" " + birthDate)
+    )
 
-    profileAddress.innerHTML =
-        '<span data-translation="label_address">Endereço: </span> ' +
-        userLogged.local
+    profileCpf.append(
+        document.createTextNode(" " + (userLogged.cpf || ""))
+    )
 
-    if (userLogged.photoProfile) {
-        profilePhoto.src = userLogged.photoProfile
-    }
-    else {
-        profilePhoto.src = "../../imgs/user.svg"
-    }
+    profileAddress.append(
+        document.createTextNode(" " + formatAddress(userLogged))
+    )
+
+    profilePhoto.src = userLogged.photoProfile || "../../imgs/user.svg"
 }

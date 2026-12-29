@@ -1,21 +1,36 @@
 const themeDark = document.querySelector(".btn-dark")
 const themeLight = document.querySelector(".btn-light")
-let body = document.querySelector("body")
+const body = document.body
 
-const saveTheme = localStorage.getItem("theme")
+const saveTheme = localStorage.getItem("theme") || "light"
 
+function changeTheme(theme) {
+    if (theme === "dark") {
+        body.classList.add("dark-mode")
+        document.documentElement.classList.add("dark-mode")
 
-function changeTheme(theme){
-        if (theme === "dark") {
-            body.classList.add("dark-mode")
+        if (themeDark) {
             themeDark.classList.add("active")
+        }
+
+        if (themeLight) {
             themeLight.classList.remove("active")
-        } else {
-            body.classList.remove("dark-mode")
+        }
+
+    } else {
+        body.classList.remove("dark-mode")
+        document.documentElement.classList.remove("dark-mode")
+
+        if (themeDark) {
             themeDark.classList.remove("active")
+        }
+
+        if (themeLight) {
             themeLight.classList.add("active")
         }
+    }
 }
+
 changeTheme(saveTheme)
 
 if (themeLight) {

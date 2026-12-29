@@ -5,6 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <script>
+    if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.classList.add("dark-mode");
+    }
+    </script>
+
     <title data-translation="doc_title_dashboard">Dashboard</title>
 
     <link rel="stylesheet" href="../../style/admin/dashboard-admin.css">
@@ -73,24 +79,26 @@
                 Dashboard
             </a>
 
-            <a class="menu-item" href="../admin/list-users.html" data-translation="menu_users">
+            <a class="menu-item" href="../admin/users.html" data-translation="menu_users">
                 Usuários
             </a>
 
-            <a class="menu-item" href="../admin/list-rentals.html" data-translation="menu_rentals">
+            <a class="menu-item" href="../admin/rentals.html" data-translation="menu_rentals">
                 Aluguéis
             </a>
 
-            <a class="menu-item" href="../admin/list-books.html" data-translation="menu_books">
+            <a class="menu-item" href="../admin/books.html" data-translation="menu_books">
                 Livros
             </a>
 
-            <a class="menu-item" href="../admin/list-publishers.html" data-translation="menu_publishers">
+            <a class="menu-item" href="../admin/publishers.html" data-translation="menu_publishers">
                 Editoras
             </a>
 
         </nav>
         <section class="container-dashboard-content">
+
+            <div class="next-due" id="admin-alert" aria-live="polite"></div>
 
             <div class="container-status-cards">
 
@@ -132,136 +140,122 @@
 
             </div>
 
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span class="stat-label" data-translation="global_rentals">Aluguéis Realizados</span>
+                    <strong class="stat-value" id="global-rentals-count">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label" data-translation="global_books">Livros Cadastrados</span>
+                    <strong class="stat-value" id="global-books-count">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label" data-translation="global_publishers">Editoras Cadastradas</span>
+                    <strong class="stat-value" id="global-publishers-count">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Usuários Cadastrados</span>
+                    <strong class="stat-value" id="global-users-count">0</strong>
+                </div>
+
+            </div>
+
             <div class="dashboard-grid">
 
-                <div class="dashboard-col">
+                <div class="dashboard-box">
 
-                    <div class="dashboard-box">
-
-                        <div class="box-header" data-translation="box_latest_rentals">
-                            Últimos Livros Alugados
-                        </div>
-
-                        <div class="box-content">
-
-                            <ol class="list-rented-books" id="latest-rentals-list">
-                                <li>Nenhum aluguel registrado</li>
-                            </ol>
-
-                        </div>
-
+                    <div class="box-header">
+                        Situação dos Aluguéis
                     </div>
 
-                    <div class="dashboard-box">
+                    <div class="box-content">
+                        <div class="donut-area">
 
-                        <div class="box-header" data-translation="box_globals">
-                            Quantitativos Globais
-                        </div>
-
-                        <div class="box-content">
-
-                            <div class="table-globals">
-
-                                <div class="row-global">
-
-                                    <span data-translation="global_rentals">
-                                        Aluguéis Realizados
-                                    </span>
-
-                                    <span id="global-rentals-count">
-                                        0
-                                    </span>
-
+                            <div class="donut" id="status-donut" role="img" aria-label="Situação dos aluguéis ativos">
+                                <div class="donut-center">
+                                    <strong id="donut-total">0</strong>
+                                    <span>ativos</span>
                                 </div>
-
-                                <hr>
-
-                                <div class="row-global">
-
-                                    <span data-translation="global_books">
-                                        Livros Cadastrados
-                                    </span>
-
-                                    <span id="global-books-count">
-                                        0
-                                    </span>
-
-                                </div>
-
-                                <hr>
-
-                                <div class="row-global">
-
-                                    <span data-translation="global_publishers">
-                                        Editoras Cadastradas
-                                    </span>
-
-                                    <span id="global-publishers-count">
-                                        0
-                                    </span>
-
-                                </div>
-
                             </div>
 
-                        </div>
+                            <ul class="legend" id="status-legend"></ul>
 
+                        </div>
                     </div>
 
                 </div>
 
-                <div class="dashboard-col">
+                <div class="dashboard-box">
 
-                    <div class="dashboard-box">
-
-                        <div class="box-header" data-translation="box_qty_books">
-                            Quantidade de Livros Alugados
-                        </div>
-
-                        <div class="box-content">
-
-                            <div class="list-quantities" id="top-rented-books-list">
-
-                                <div class="item-qty">
-
-                                    <span>
-                                        Nenhum aluguel computado
-                                    </span>
-
-                                    <span>
-                                        qtd. 0
-                                    </span>
-
-                                </div>
-
-                            </div>
-
-                            <div class="carousel-dots">
-
-                                <span>&lt;</span>
-
-                                <div class="dots">
-                                    <i class="dot active"></i>
-                                    <i class="dot"></i>
-                                    <i class="dot"></i>
-                                </div>
-
-                                <span>&gt;</span>
-
-                            </div>
-
-                        </div>
-
+                    <div class="box-header">
+                        Aluguéis nos Últimos 6 Meses
                     </div>
 
-                    <div class="dashboard-box">
+                    <div class="box-content">
+                        <div class="column-chart" id="monthly-chart"></div>
+                    </div>
 
-                        <div class="box-header" data-translation="box_most_rented">
-                            Livro Mais Alugado
-                        </div>
+                </div>
 
-                        <div class="box-content most-rented-content" id="most-rented-container">
+                <div class="dashboard-box box-wide">
 
+                    <div class="box-header">
+                        Devoluções Atrasadas ou Perto de Vencer
+                    </div>
+
+                    <div class="box-content">
+                        <div class="status-table scroll-list" id="pending-table"></div>
+                    </div>
+
+                </div>
+
+                <div class="dashboard-box">
+
+                    <div class="box-header" data-translation="box_qty_books">
+                        Quantidade de Livros Alugados
+                    </div>
+
+                    <div class="box-content">
+                        <div class="bar-chart" id="top-rented-books-list"></div>
+                    </div>
+
+                </div>
+
+                <div class="dashboard-box">
+
+                    <div class="box-header">
+                        Aluguéis por Editora
+                    </div>
+
+                    <div class="box-content">
+                        <div class="bar-chart" id="publisher-chart"></div>
+                    </div>
+
+                </div>
+
+                <div class="dashboard-box">
+
+                    <div class="box-header" data-translation="box_latest_rentals">
+                        Últimos Livros Alugados
+                    </div>
+
+                    <div class="box-content">
+                        <ol class="list-rented-books" id="latest-rentals-list"></ol>
+                    </div>
+
+                </div>
+
+                <div class="dashboard-box">
+
+                    <div class="box-header" data-translation="box_most_rented">
+                        Livro Mais Alugado
+                    </div>
+
+                    <div class="box-content most-rented-content">
                             <div class="book-info-text">
 
                                 <p>
@@ -311,19 +305,22 @@
                                 <img src="../../imgs/book-cover-ex.jpg" alt="Capa do livro">
 
                             </div>
-
-                        </div>
-
                     </div>
 
                 </div>
 
+                <div class="dashboard-box box-wide">
+
+                    <div class="box-header">
+                        Estoque de Livros (menor quantidade primeiro)
+                    </div>
+
+                    <div class="box-content">
+                        <div class="list-quantities" id="stock-list"></div>
+                    </div>
+                </div>
             </div>
-
         </section>
-
     </main>
-
 </body>
-
 </html>

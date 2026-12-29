@@ -5,6 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <script>
+    if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.classList.add("dark-mode");
+    }
+    </script>
+
     <title data-translation="doc_title_settings">Configurações</title>
 
     <link rel="stylesheet" href="../../style/tenant/settings-accessibility.css">
@@ -122,13 +128,8 @@
                 </div>
 
             </div>
-
             <hr class="line">
-
         </section>
-
     </main>
-
 </body>
-
 </html>

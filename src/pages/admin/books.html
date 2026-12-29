@@ -5,12 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <script>
+    if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.classList.add("dark-mode");
+    }
+    </script>
+
     <title data-translation="doc_title_books">Livros</title>
 
-    <link rel="stylesheet" href="../../style/admin/list-books.css">
+    <link rel="stylesheet" href="../../style/admin/books.css">
     <link rel="stylesheet" href="../../style/theme.css">
 
-    <script src="../../js/admin/list-books.js" defer></script>
+    <script src="../../js/utils/masks.js" defer></script>
+    <script type="module" src="../../js/admin/books.js"></script>
     <script src="../../js/utils/theme.js" defer></script>
     <script src="../../js/utils/language.js" defer></script>
 </head>
@@ -41,13 +48,9 @@
 
                 <div class="text">
 
-                    <p data-translation="nav_user">
-                        Usuário
-                    </p>
+                    <p data-translation="nav_user">Usuário</p>
 
-                    <p data-translation="nav_settings">
-                        Ajustes
-                    </p>
+                    <p data-translation="nav_settings">Ajustes</p>
 
                 </div>
 
@@ -65,19 +68,19 @@
                 Dashboard
             </a>
 
-            <a class="menu-item" href="../admin/list-users.html" data-translation="menu_users">
+            <a class="menu-item" href="../admin/users.html" data-translation="menu_users">
                 Usuários
             </a>
 
-            <a class="menu-item" href="../admin/list-rentals.html" data-translation="menu_rentals">
+            <a class="menu-item" href="../admin/rentals.html" data-translation="menu_rentals">
                 Aluguéis
             </a>
 
-            <a class="menu-item active" href="../admin/list-books.html" data-translation="menu_books">
+            <a class="menu-item active" href="../admin/books.html" data-translation="menu_books">
                 Livros
             </a>
 
-            <a class="menu-item" href="../admin/list-publishers.html" data-translation="menu_publishers">
+            <a class="menu-item" href="../admin/publishers.html" data-translation="menu_publishers">
                 Editoras
             </a>
 
@@ -101,12 +104,60 @@
 
                 <div class="container-search">
 
-                    <input type="text" id="input-search" class="input-search" placeholder="Pesquisar livro..."
+                    <input type="text" id="input-search" class="input-search" placeholder="Pesquisar por código, nome, editora, data..."
                         data-translation-placeholder="placeholder_search_book">
 
-                    <img src="../../imgs/filters.svg" id="btn-filter" alt="Filtros">
+                    <img src="../../imgs/filters.svg" id="btn-filter" alt="Filtros" title="Filtros">
 
                     <img src="../../imgs/search.svg" id="btn-search" alt="Pesquisar">
+
+                    <div id="filter-dropdown" class="filter-dropdown">
+
+                        <div class="filter-group">
+
+                            <label for="filter-publisher">Editora:</label>
+
+                            <select id="filter-publisher">
+                                <option value="">Todas</option>
+                            </select>
+
+                        </div>
+
+                        <div class="filter-group">
+
+                            <label for="filter-stock">Estoque:</label>
+
+                            <select id="filter-stock">
+                                <option value="todos">Todos</option>
+                                <option value="disponivel">Disponíveis</option>
+                                <option value="baixo">Estoque baixo (até 2)</option>
+                                <option value="esgotado">Esgotados</option>
+                            </select>
+
+                        </div>
+
+                        <div class="filter-group">
+
+                            <label for="filter-sort">Ordenar por:</label>
+
+                            <select id="filter-sort">
+                                <option value="cadastro">Ordem de cadastro</option>
+                                <option value="nome">Nome (A-Z)</option>
+                                <option value="lancamento">Lançamento mais novo</option>
+                                <option value="quantidade">Menor quantidade</option>
+                            </select>
+
+                        </div>
+
+                        <div class="filter-actions">
+
+                            <button type="button" id="btn-clear-filter">Limpar</button>
+
+                            <button type="button" id="btn-apply-filter">Aplicar</button>
+
+                        </div>
+
+                    </div>
 
                 </div>
 
@@ -114,29 +165,17 @@
 
                 <div class="container-table-info">
 
-                    <h3 data-translation="col_code">
-                        Cód.
-                    </h3>
+                    <h3 data-translation="col_code">Cód.</h3>
 
-                    <h3 data-translation="col_book_name">
-                        Nome do Livro
-                    </h3>
+                    <h3 data-translation="col_book_name">Nome do Livro</h3>
 
-                    <h3 data-translation="col_publisher">
-                        Editora
-                    </h3>
+                    <h3 data-translation="col_publisher">Editora</h3>
 
-                    <h3 data-translation="col_release_date">
-                        Data de Lançamento
-                    </h3>
+                    <h3 data-translation="col_release_date">Data de Lançamento</h3>
 
-                    <h3 data-translation="col_quantity">
-                        Qtd.
-                    </h3>
+                    <h3 data-translation="col_quantity">Qtd.</h3>
 
-                    <h3 class="action" data-translation="col_actions">
-                        Ações
-                    </h3>
+                    <h3 class="action" data-translation="col_actions">Ações</h3>
 
                 </div>
 
@@ -190,7 +229,7 @@
                             Nome do Livro:
                         </label>
 
-                        <input class="book-name" id="book-name" type="text">
+                        <input class="book-name" id="book-name" type="text" placeholder="Ex.: Dom Casmurro">
 
                     </div>
 
@@ -200,21 +239,27 @@
                             Código do Livro:
                         </label>
 
-                        <input class="book-cod" id="book-cod" type="text">
+                        <input class="book-cod" id="book-cod" type="text" placeholder="Ex.: LIV-001" maxlength="10">
 
                     </div>
 
-                    <div class="input-group">
+                    <div class="input-group publisher-search-group">
 
-                        <label for="book-publisher" data-translation="label_form_publisher">
+                        <label for="book-publisher-search" data-translation="label_form_publisher">
                             Editora:
                         </label>
 
-                        <select class="book-publisher" id="book-publisher">
-                            <option value="">
-                                Selecione uma editora
-                            </option>
-                        </select>
+                        <input
+                            class="book-publisher"
+                            id="book-publisher-search"
+                            type="text"
+                            placeholder="Digite o nome da editora"
+                            autocomplete="off"
+                        >
+
+                        <input type="hidden" id="book-publisher">
+
+                        <div id="publisher-options" class="publisher-options"></div>
 
                     </div>
 
@@ -234,42 +279,46 @@
                             Quantidade de Livros:
                         </label>
 
-                        <input class="book-quantity" id="book-quantity" type="number" min="1" value="1">
+                        <input class="book-quantity" id="book-quantity" type="text" inputmode="numeric" maxlength="4"
+                            placeholder="Ex.: 5" value="1">
+
+                    </div>
+
+                    <div class="input-group cover-group">
+
+                        <label for="book-image">Capa do Livro (opcional):</label>
+
+                        <div class="cover-field">
+
+                            <img id="cover-preview" class="cover-preview" alt="Prévia da capa" hidden>
+
+                            <input type="file" id="book-image" accept="image/*">
+
+                            <button type="button" id="btn-remove-image" class="btn-remove-image" hidden>
+                                Remover imagem
+                            </button>
+
+                        </div>
 
                     </div>
 
                     <div class="btns-books">
 
                         <button type="button" class="btn-check" id="btn-save-book">
-
-                            <img src="../../imgs/check.svg" alt="Confirmar">
-
                             <span data-translation="btn_confirm">
                                 Confirmar
                             </span>
-
                         </button>
 
                         <button type="button" class="btn-cancel" id="cancel-create">
-
-                            <img src="../../imgs/cancel.svg" alt="Cancelar">
-
                             <span data-translation="btn_cancel">
                                 Cancelar
                             </span>
-
                         </button>
-
                     </div>
-
                 </div>
-
             </div>
-
         </dialog>
-
     </main>
-
 </body>
-
 </html>

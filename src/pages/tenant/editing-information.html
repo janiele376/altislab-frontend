@@ -5,6 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <script>
+    if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.classList.add("dark-mode");
+    }
+    </script>
+
     <title data-translation="doc_title_settings">Configurações</title>
 
     <link rel="stylesheet" href="../../style/tenant/editing-information.css">
@@ -41,7 +47,8 @@
                 <div class="img-form">
 
                     <a href="../tenant/settings-profile.html">
-                        <img src="../../imgs/back-arrow.svg" class="img-back-arrow" alt="Voltar">
+                        <img src="../../imgs/back-arrow.svg"
+                            class="img-back-arrow" alt="Voltar">
                     </a>
 
                 </div>
@@ -60,10 +67,14 @@
 
             <div class="container-img-profile">
 
-                <button type="button" class="wrapper-avatar-change" id="btn-change-photo"
+                <button type="button" class="wrapper-avatar-change"
+                    id="btn-change-photo"
                     title="Clique para alterar a foto">
 
-                    <img src="../../imgs/user.svg" class="img-user" id="edit-profile-img" alt="Foto de perfil">
+                    <img src="../../imgs/user.svg"
+                        class="img-user"
+                        id="edit-profile-img"
+                        alt="Foto de perfil">
 
                     <span class="overlay-change-photo">
 
@@ -73,7 +84,8 @@
 
                 </button>
 
-                <input type="file" id="input-edit-photo" accept="image/*" hidden>
+                <input type="file" id="input-edit-photo"
+                    accept="image/*" hidden>
 
                 <p class="name-user" id="profile-name">
                     Nome Completo
@@ -93,7 +105,8 @@
                         E-mail:
                     </label>
 
-                    <input placeholder="email@gmail.com" type="email" name="email" id="input-email">
+                    <input placeholder="email@gmail.com"
+                        type="email" name="email" id="input-email">
 
                 </div>
 
@@ -105,7 +118,9 @@
                         Telefone:
                     </label>
 
-                    <input placeholder="(00) 90000-0000" type="tel" name="telefone" id="input-telefone">
+                    <input placeholder="(00) 90000-0000"
+                        type="tel" name="telefone" id="input-telefone"
+                        maxlength="15">
 
                 </div>
 
@@ -117,8 +132,10 @@
                         Data de Nascimento:
                     </label>
 
-                    <input type="date" name="data-nascimento" id="input-data-nasc" readonly
-                        title="Caso queira trocar, contate o suporte." data-translation-title="tooltip_support_change">
+                    <input type="date" name="data-nascimento"
+                        id="input-data-nasc" readonly
+                        title="Caso queira trocar, contate o suporte."
+                        data-translation-title="tooltip_support_change">
 
                 </div>
 
@@ -130,21 +147,76 @@
                         CPF:
                     </label>
 
-                    <input placeholder="000.000.000-00" type="text" name="cpf" id="input-cpf" readonly
-                        title="Caso queira trocar, contate o suporte." data-translation-title="tooltip_support_change">
+                    <input placeholder="000.000.000-00"
+                        type="text" name="cpf" id="input-cpf"
+                        readonly
+                        title="Caso queira trocar, contate o suporte."
+                        data-translation-title="tooltip_support_change">
 
                 </div>
+
+            </div>
+
+            <hr class="line">
+
+            <div class="container-profile-information">
 
                 <div class="profile-field">
 
                     <img src="../../imgs/location.svg" alt="Endereço">
 
-                    <label for="input-localizacao" data-translation="label_address">
-                        Endereço:
-                    </label>
+                    <label for="input-cep">CEP:</label>
 
-                    <input placeholder="Logradouro, Nº - Bairro" type="text" name="localizacao" id="input-localizacao"
-                        data-translation-placeholder="placeholder_address_format">
+                    <input type="text" name="cep" id="input-cep"
+                        placeholder="00000-000"
+                        maxlength="9" inputmode="numeric">
+
+                </div>
+
+                <div class="profile-field">
+
+                    <label for="input-street">Logradouro:</label>
+
+                    <input type="text" name="street" id="input-street"
+                        placeholder="Rua das Flores">
+
+                </div>
+
+                <div class="profile-field">
+
+                    <label for="input-number">Número:</label>
+
+                    <input type="text" name="number" id="input-number"
+                        placeholder="123">
+
+                </div>
+
+                <div class="profile-field">
+
+                    <label for="input-complement">Complemento:</label>
+
+                    <input type="text" name="complement"
+                        id="input-complement"
+                        placeholder="Apartamento, bloco...">
+
+                </div>
+
+                <div class="profile-field">
+
+                    <label for="input-district">Bairro:</label>
+
+                    <input type="text" name="district" id="input-district"
+                        placeholder="Centro">
+
+                </div>
+
+                <div class="profile-field">
+
+                    <label for="input-city-state">Cidade-Estado:</label>
+
+                    <input type="text" name="cityState"
+                        id="input-city-state"
+                        placeholder="Fortaleza-CE">
 
                 </div>
 
@@ -167,11 +239,16 @@
 
                     <div class="container-password-input">
 
-                        <input type="password" id="input-current-password" placeholder="Digite sua senha atual"
-                            maxlength="8" data-translation-placeholder="placeholder_current_pwd">
+                        <input type="password"
+                            id="input-current-password"
+                            placeholder="Digite sua senha atual"
+                            maxlength="64"
+                            data-translation-placeholder="placeholder_current_pwd">
 
-                        <img class="btn-toggle-password" id="toggle-current-password"
-                            src="../../imgs/visibility_off.svg" alt="Mostrar senha atual">
+                        <img class="btn-toggle-password"
+                            id="toggle-current-password"
+                            src="../../imgs/visibility_off.svg"
+                            alt="Mostrar senha atual">
 
                     </div>
 
@@ -181,16 +258,22 @@
 
                     <img src="../../imgs/key.svg" alt="Nova Senha">
 
-                    <label for="input-new-password" data-translation="label_new_password">
+                    <label for="input-new-password"
+                        data-translation="label_new_password">
                         Nova Senha:
                     </label>
 
                     <div class="container-password-input">
 
-                        <input type="password" id="input-new-password" placeholder="Digite a nova senha" maxlength="8"
+                        <input type="password"
+                            id="input-new-password"
+                            placeholder="Digite a nova senha"
+                            maxlength="64"
                             data-translation-placeholder="placeholder_new_pwd">
 
-                        <img class="btn-toggle-password" id="toggle-new-password" src="../../imgs/visibility_off.svg"
+                        <img class="btn-toggle-password"
+                            id="toggle-new-password"
+                            src="../../imgs/visibility_off.svg"
                             alt="Mostrar nova senha">
 
                     </div>
@@ -201,17 +284,23 @@
 
                     <img src="../../imgs/key.svg" alt="Confirmar Senha">
 
-                    <label for="input-confirm-password" data-translation="label_confirm_password">
+                    <label for="input-confirm-password"
+                        data-translation="label_confirm_password">
                         Confirmar Senha:
                     </label>
 
                     <div class="container-password-input">
 
-                        <input type="password" id="input-confirm-password" placeholder="Confirme a nova senha"
-                            maxlength="8" data-translation-placeholder="placeholder_confirm_pwd">
+                        <input type="password"
+                            id="input-confirm-password"
+                            placeholder="Confirme a nova senha"
+                            maxlength="64"
+                            data-translation-placeholder="placeholder_confirm_pwd">
 
-                        <img class="btn-toggle-password" id="toggle-confirm-password"
-                            src="../../imgs/visibility_off.svg" alt="Mostrar confirmação da senha">
+                        <img class="btn-toggle-password"
+                            id="toggle-confirm-password"
+                            src="../../imgs/visibility_off.svg"
+                            alt="Mostrar confirmação da senha">
 
                     </div>
 
@@ -219,7 +308,8 @@
 
                 <div class="help-password-link">
 
-                    <button type="button" id="openModalBtn" class="btn-help" data-translation="link_need_help">
+                    <button type="button" id="openModalBtn"
+                        class="btn-help" data-translation="link_need_help">
                         Quer ajuda?
                     </button>
 
@@ -231,7 +321,9 @@
 
             <div class="container-btns-end">
 
-                <button type="button" class="btn-confirm" id="btn-save-changes" data-translation="btn_confirm_action">
+                <button type="button" class="btn-confirm"
+                    id="btn-save-changes"
+                    data-translation="btn_confirm_action">
                     Confirmar
                 </button>
 
@@ -239,7 +331,9 @@
                     ----ou----
                 </p>
 
-                <a href="../tenant/settings-profile.html" class="btn-cancel" data-translation="btn_cancel_action">
+                <a href="../tenant/settings-profile.html"
+                    class="btn-cancel"
+                    data-translation="btn_cancel_action">
                     Cancelar
                 </a>
 
@@ -261,35 +355,44 @@
                 Informe seu e-mail e descreva o motivo do contato para nossa equipe ajudar você.
             </p>
 
-            <label for="supportEmail" class="modal-label" data-translation="label_support_email">
+            <label for="supportEmail" class="modal-label"
+                data-translation="label_support_email">
                 Seu E-mail:
             </label>
 
-            <input type="email" id="supportEmail" class="modal-input" placeholder="email@exemplo.com" required>
+            <input type="email" id="supportEmail"
+                class="modal-input"
+                placeholder="email@exemplo.com" required>
 
-            <label for="supportMessage" class="modal-label" data-translation="label_support_msg">
+            <label for="supportMessage" class="modal-label"
+                data-translation="label_support_msg">
                 Situação / Dúvida:
             </label>
 
-            <textarea id="supportMessage" class="modal-textarea" rows="4" placeholder="Descreva sua solicitação..."
-                required data-translation-placeholder="placeholder_support_msg"></textarea>
+            <textarea id="supportMessage"
+                class="modal-textarea"
+                rows="4"
+                placeholder="Descreva sua solicitação..."
+                required
+                data-translation-placeholder="placeholder_support_msg"></textarea>
 
             <div class="modal-actions">
 
-                <button type="button" class="btn-send-support" id="btn-send-support" data-translation="btn_send">
+                <button type="button"
+                    class="btn-send-support"
+                    id="btn-send-support"
+                    data-translation="btn_send">
                     Enviar
                 </button>
 
-                <button type="button" id="closeModalBtn" class="btn-close-modal" data-translation="btn_close">
+                <button type="button"
+                    id="closeModalBtn"
+                    class="btn-close-modal"
+                    data-translation="btn_close">
                     Fechar
                 </button>
-
             </div>
-
         </div>
-
     </dialog>
-
 </body>
-
 </html>

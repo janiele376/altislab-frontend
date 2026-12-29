@@ -5,12 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <script>
+    if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.classList.add("dark-mode");
+    }
+    </script>
+
     <title data-translation="doc_title_rentals">Aluguéis</title>
 
-    <link rel="stylesheet" href="../../style/admin/list-rentals.css">
+    <link rel="stylesheet" href="../../style/admin/rentals.css">
     <link rel="stylesheet" href="../../style/theme.css">
 
-    <script src="../../js/admin/list-rentals.js" defer></script>
+    <script type="module" src="../../js/admin/rentals.js"></script>
     <script src="../../js/utils/theme.js" defer></script>
     <script src="../../js/utils/language.js" defer></script>
 </head>
@@ -58,19 +64,19 @@
                 Dashboard
             </a>
 
-            <a class="menu-item" href="../admin/list-users.html" data-translation="menu_users">
+            <a class="menu-item" href="../admin/users.html" data-translation="menu_users">
                 Usuários
             </a>
 
-            <a class="menu-item active" href="../admin/list-rentals.html" data-translation="menu_rentals">
+            <a class="menu-item active" href="../admin/rentals.html" data-translation="menu_rentals">
                 Aluguéis
             </a>
 
-            <a class="menu-item" href="../admin/list-books.html" data-translation="menu_books">
+            <a class="menu-item" href="../admin/books.html" data-translation="menu_books">
                 Livros
             </a>
 
-            <a class="menu-item" href="../admin/list-publishers.html" data-translation="menu_publishers">
+            <a class="menu-item" href="../admin/publishers.html" data-translation="menu_publishers">
                 Editoras
             </a>
 
@@ -94,8 +100,13 @@
 
                 <div class="container-search">
 
-                    <input type="text" id="input-search" class="input-search" placeholder="Pesquisar aluguel..."
-                        data-translation-placeholder="placeholder_search_rental">
+                    <input
+                        type="text"
+                        id="input-search"
+                        class="input-search"
+                        placeholder="Pesquisar aluguel..."
+                        data-translation-placeholder="placeholder_search_rental"
+                    >
 
                     <img src="../../imgs/filters.svg" id="btn-filter" alt="Filtros">
 
@@ -105,9 +116,7 @@
 
                         <div class="filter-group">
 
-                            <label for="filter-status">
-                                Status:
-                            </label>
+                            <label for="filter-status">Status:</label>
 
                             <select id="filter-status">
                                 <option value="todos">Todos</option>
@@ -120,9 +129,7 @@
 
                         <div class="filter-group">
 
-                            <label for="filter-sort">
-                                Ordenar por:
-                            </label>
+                            <label for="filter-sort">Ordenar por:</label>
 
                             <select id="filter-sort">
                                 <option value="recentes">Mais recentes</option>
@@ -152,29 +159,12 @@
 
                 <div class="container-table-info">
 
-                    <h3 data-translation="col_user_name">
-                        Nome do Usuário
-                    </h3>
-
-                    <h3 data-translation="col_book">
-                        Livro
-                    </h3>
-
-                    <h3 data-translation="col_start_date">
-                        Data Início
-                    </h3>
-
-                    <h3 data-translation="col_end_date">
-                        Data Fim
-                    </h3>
-
-                    <h3 data-translation="col_status">
-                        Status
-                    </h3>
-
-                    <h3 class="action" data-translation="col_actions">
-                        Ações
-                    </h3>
+                    <h3 data-translation="col_user_name">Nome do Usuário</h3>
+                    <h3 data-translation="col_book">Livro</h3>
+                    <h3 data-translation="col_start_date">Data Início</h3>
+                    <h3 data-translation="col_end_date">Data Fim</h3>
+                    <h3 data-translation="col_status">Status</h3>
+                    <h3 class="action" data-translation="col_actions">Ações</h3>
 
                 </div>
 
@@ -214,7 +204,7 @@
                         <img src="../../imgs/back-arrow.svg" class="img-rental-form" alt="Voltar">
                     </button>
 
-                    <h2 class="title-rental-form" data-translation="modal_create_rental_title">
+                    <h2 class="title-rental-form">
                         Criar Aluguel
                     </h2>
 
@@ -224,60 +214,110 @@
 
                     <div class="input-group">
 
-                        <label for="name-user" data-translation="label_form_user_name">
-                            Nome do Usuário:
-                        </label>
+                        <label for="user-id">ID do Usuário:</label>
+                        <input id="user-id" type="number" min="1" placeholder="Ex.: 1">
 
-                        <input class="name-user" id="name-user" type="text">
+                    </div>
+
+                    <p class="id-preview" id="user-preview" aria-live="polite"></p>
+
+                    <div class="input-group">
+
+                        <label for="book-id">ID do Livro:</label>
+                        <input id="book-id" type="number" min="1" placeholder="Ex.: 1">
+
+                    </div>
+
+                    <p class="id-preview" id="book-preview" aria-live="polite"></p>
+
+                    <div class="input-group">
+
+                        <label for="start-date">Data do Empréstimo:</label>
+                        <input class="date-rental" id="start-date" type="date">
 
                     </div>
 
                     <div class="input-group">
 
-                        <label for="cpf-user" data-translation="label_form_user_cpf">
-                            CPF do Usuário:
-                        </label>
-
-                        <input class="cpf-user" id="cpf-user" type="text">
-
-                    </div>
-
-                    <div class="input-group">
-
-                        <label for="book-name" data-translation="label_form_book_name">
-                            Nome do Livro:
-                        </label>
-
-                        <input class="book-name" id="book-name" type="text">
-
-                    </div>
-
-                    <div class="input-group">
-
-                        <label for="book-cod" data-translation="label_form_book_cod">
-                            Código do Livro:
-                        </label>
-
-                        <input class="book-cod" id="book-cod" type="text">
+                        <label for="due-date">Previsão de Devolução:</label>
+                        <input class="date-rental" id="due-date" type="date">
 
                     </div>
 
                     <div class="btns-rentals">
 
                         <button type="button" class="btn-check" id="btn-save-rental">
-                            <img src="../../imgs/check.svg" alt="Confirmar">
-
-                            <span data-translation="btn_confirm">
-                                CONFIRMAR
-                            </span>
+                            <span data-translation="btn_confirm">CONFIRMAR</span>
                         </button>
 
                         <button type="button" class="btn-cancel" id="cancel-create">
-                            <img src="../../imgs/cancel.svg" alt="Cancelar">
+                            <span data-translation="btn_cancel">CANCELAR</span>
+                        </button>
 
-                            <span data-translation="btn_cancel">
-                                CANCELAR
-                            </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </dialog>
+
+        <dialog id="modal-edit">
+
+            <div class="container-create-rentals">
+
+                <div class="container-title-rental">
+
+                    <button type="button" id="close-modal-edit" class="btn-back-modal">
+                        <img src="../../imgs/back-arrow.svg" class="img-rental-form" alt="Voltar">
+                    </button>
+
+                    <h2 class="title-rental-form">Editar Aluguel</h2>
+
+                </div>
+
+                <div class="container-form">
+
+                    <div class="input-group">
+
+                        <label for="edit-user-id">ID do Usuário:</label>
+                        <input id="edit-user-id" type="number" min="1" placeholder="Ex.: 1">
+
+                    </div>
+
+                    <p class="id-preview" id="edit-user-preview" aria-live="polite"></p>
+
+                    <div class="input-group">
+
+                        <label for="edit-book-id">ID do Livro:</label>
+                        <input id="edit-book-id" type="number" min="1" placeholder="Ex.: 1">
+
+                    </div>
+
+                    <p class="id-preview" id="edit-book-preview" aria-live="polite"></p>
+
+                    <div class="input-group">
+
+                        <label for="edit-start-date">Data de Início:</label>
+                        <input class="date-rental" id="edit-start-date" type="date">
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label for="edit-due-date">Data Prevista de Devolução:</label>
+                        <input class="date-rental" id="edit-due-date" type="date">
+
+                    </div>
+
+                    <div class="btns-rentals">
+
+                        <button type="button" class="btn-check" id="confirm-edit">
+                            <span data-translation="btn_confirm">CONFIRMAR</span>
+                        </button>
+
+                        <button type="button" class="btn-cancel" id="cancel-edit">
+                            <span data-translation="btn_cancel">CANCELAR</span>
                         </button>
 
                     </div>
@@ -317,18 +357,12 @@
                     <div class="rental-summary-details">
 
                         <p>
-                            <strong data-translation="label_user_summary">
-                                Usuário:
-                            </strong>
-
+                            <strong data-translation="label_user_summary">Usuário:</strong>
                             <span id="renew-user-name"></span>
                         </p>
 
                         <p>
-                            <strong data-translation="label_book_summary">
-                                Livro:
-                            </strong>
-
+                            <strong data-translation="label_book_summary">Livro:</strong>
                             <span id="renew-book-name"></span>
                         </p>
 
@@ -347,19 +381,11 @@
                     <div class="btns-rentals">
 
                         <button type="button" class="btn-check" id="confirm-renew">
-                            <img src="../../imgs/check.svg" alt="Confirmar">
-
-                            <span data-translation="btn_confirm">
-                                CONFIRMAR
-                            </span>
+                            <span data-translation="btn_confirm">CONFIRMAR</span>
                         </button>
 
                         <button type="button" class="btn-cancel" id="cancel-renew">
-                            <img src="../../imgs/cancel.svg" alt="Cancelar">
-
-                            <span data-translation="btn_cancel">
-                                CANCELAR
-                            </span>
+                            <span data-translation="btn_cancel">CANCELAR</span>
                         </button>
 
                     </div>
@@ -399,18 +425,12 @@
                     <div class="rental-summary-details">
 
                         <p>
-                            <strong data-translation="label_user_summary">
-                                Usuário:
-                            </strong>
-
+                            <strong data-translation="label_user_summary">Usuário:</strong>
                             <span id="return-user-name"></span>
                         </p>
 
                         <p>
-                            <strong data-translation="label_book_summary">
-                                Livro:
-                            </strong>
-
+                            <strong data-translation="label_book_summary">Livro:</strong>
                             <span id="return-book-name"></span>
                         </p>
 
@@ -429,31 +449,17 @@
                     <div class="btns-rentals">
 
                         <button type="button" class="btn-check" id="confirm-return">
-                            <img src="../../imgs/check.svg" alt="Confirmar">
-
-                            <span data-translation="btn_confirm">
-                                CONFIRMAR
-                            </span>
+                            <span data-translation="btn_confirm">CONFIRMAR</span>
                         </button>
 
                         <button type="button" class="btn-cancel" id="cancel-return">
-                            <img src="../../imgs/cancel.svg" alt="Cancelar">
-
-                            <span data-translation="btn_cancel">
-                                CANCELAR
-                            </span>
+                            <span data-translation="btn_cancel">CANCELAR</span>
                         </button>
 
                     </div>
-
                 </div>
-
             </div>
-
         </dialog>
-
     </main>
-
 </body>
-
 </html>

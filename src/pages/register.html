@@ -82,84 +82,221 @@
 
             <div class="container-form-imgs">
 
-                <div class="imgs-form">
-
-                    <img src="../imgs/user.svg" alt="Nome">
-                    <img src="../imgs/calendar.svg" alt="Data de nascimento">
-                    <img src="../imgs/mail.svg" alt="E-mail">
-                    <img src="../imgs/cpf.svg" alt="CPF">
-                    <img src="../imgs/telephone.svg" alt="Telefone">
-                    <img src="../imgs/location.svg" alt="Localização">
-                    <img src="../imgs/key.svg" alt="Senha">
-                    <img src="../imgs/key.svg" alt="Confirmar senha">
-
-                </div>
-
                 <div class="info">
 
-                    <p data-translation="label_full_name">
-                        Nome Completo:
-                    </p>
+                    <p class="step-count" id="step-count" aria-live="polite">Etapa 1 de 3</p>
 
-                    <input type="text" id="input-name" name="nome-completo" placeholder="Maria da Silva">
+                    <div class="step" data-step="1">
 
-                    <p data-translation="label_birth_date">
-                        Data de Nascimento:
-                    </p>
+                    <h3 class="step-title">Informações</h3>
 
-                    <input type="date" id="input-birth" name="data-nascimento">
+                    <div class="field">
 
-                    <p data-translation="label_email">
-                        E-mail:
-                    </p>
+                        <label for="input-name">
+                            <img src="../imgs/user.svg" alt="">
+                            <span data-translation="label_full_name">Nome Completo:</span>
+                        </label>
 
-                    <input type="email" id="input-email" name="email" placeholder="email@gmail.com">
-
-                    <p data-translation="label_cpf">
-                        CPF:
-                    </p>
-
-                    <input type="tel" id="input-cpf" name="cpf" placeholder="000.000.000-00">
-
-                    <p data-translation="label_phone">
-                        Telefone:
-                    </p>
-
-                    <input type="tel" id="input-phone" name="telefone" placeholder="(00) 90000-0000">
-
-                    <p data-translation="label_location">
-                        Localização:
-                    </p>
-
-                    <input type="text" id="input-local" name="localizacao" placeholder="Logradouro, Nº - Bairro"
-                        data-translation-placeholder="placeholder_address_format">
-
-                    <p data-translation="label_password">
-                        Senha:
-                    </p>
-
-                    <div class="container-password-input">
-
-                        <input type="password" id="input-password" name="senha" placeholder="Senha" maxlength="8"
-                            data-translation-placeholder="placeholder_password">
-
-                        <img class="btn-toggle-password" id="toggle-password" src="../imgs/visibility_off.svg"
-                            alt="Mostrar senha">
+                        <input id="input-name" type="text" name="nome-completo" placeholder="Maria da Silva">
 
                     </div>
 
-                    <p data-translation="label_confirm_password">
-                        Confirmar Senha:
-                    </p>
+                    <div class="field-row">
 
-                    <div class="container-password-input">
+                    <div class="field">
 
-                        <input type="password" id="input-confirm-password" name="confirmar-senha"
-                            placeholder="Confirmar Senha" maxlength="8"
-                            data-translation-placeholder="placeholder_confirm_pwd">
+                        <label for="input-birth">
+                            <img src="../imgs/calendar.svg" alt="">
+                            <span data-translation="label_birth_date">Data de Nascimento:</span>
+                        </label>
 
-                        <img class="btn-toggle-password" id="toggle-confirm-password" src="../imgs/visibility_off.svg"
-                            alt="Mostrar confirmar senha">
+                        <input id="input-birth" type="date" name="data-nascimento">
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="input-cpf">
+                            <img src="../imgs/cpf.svg" alt="">
+                            <span data-translation="label_cpf">CPF:</span>
+                        </label>
+
+                        <input id="input-cpf" type="tel" name="cpf" placeholder="000.000.000-00">
+
+                    </div>
+
+                    </div>
+
+                    <div class="field-row">
+
+                    <div class="field">
+
+                        <label for="input-email">
+                            <img src="../imgs/mail.svg" alt="">
+                            <span data-translation="label_email">E-mail:</span>
+                        </label>
+
+                        <input id="input-email" type="email" name="email" placeholder="email@gmail.com">
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="input-phone">
+                            <img src="../imgs/telephone.svg" alt="">
+                            <span data-translation="label_phone">Telefone:</span>
+                        </label>
+
+                        <input id="input-phone" type="tel" name="telefone" placeholder="(00) 90000-0000">
+
+                    </div>
+
+                    </div>
+
+                    </div>
+
+                    <div class="step" data-step="2" hidden>
+
+                    <h3 class="step-title">Endereço</h3>
+
+                    <div class="field-row">
+
+                    <div class="field">
+
+                        <label for="input-cep">
+                            <img src="../imgs/location.svg" alt="">
+                            <span data-translation="label_form_cep">CEP:</span>
+                        </label>
+
+                        <input id="input-cep" type="text" placeholder="00000-000" data-translation-placeholder="placeholder_cep" maxlength="9" inputmode="numeric">
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="input-city-state">
+                            <span data-translation="label_form_city_state">Cidade-Estado:</span>
+                        </label>
+
+                        <input id="input-city-state" type="text" placeholder="Ex.: São Paulo-SP" data-translation-placeholder="placeholder_city_state">
+
+                    </div>
+
+                    </div>
+
+                    <div class="field-row street-row">
+
+                    <div class="field">
+
+                        <label for="input-street">
+                            <span data-translation="label_form_street">Logradouro:</span>
+                        </label>
+
+                        <input id="input-street" type="text" placeholder="Ex.: Rua das Flores" data-translation-placeholder="placeholder_street">
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="input-number">
+                            <span data-translation="label_form_number">Número:</span>
+                        </label>
+
+                        <input id="input-number" type="text" placeholder="Ex.: 123" data-translation-placeholder="placeholder_number">
+
+                    </div>
+
+                    </div>
+
+                    <div class="field-row">
+
+                    <div class="field">
+
+                        <label for="input-district">
+                            <span data-translation="label_form_district">Bairro:</span>
+                        </label>
+
+                        <input id="input-district" type="text" placeholder="Ex.: Centro" data-translation-placeholder="placeholder_district">
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="input-complement">
+                            <span data-translation="label_form_complement">Complemento:</span>
+                        </label>
+
+                        <input id="input-complement" type="text" placeholder="Opcional" data-translation-placeholder="placeholder_complement">
+
+                    </div>
+
+                    </div>
+
+                    </div>
+
+                    <div class="step" data-step="3" hidden>
+
+                    <h3 class="step-title">Senha</h3>
+
+                    <div class="field-row">
+
+                    <div class="field">
+
+                        <label for="input-password">
+                            <img src="../imgs/key.svg" alt="">
+                            <span data-translation="label_password">Senha:</span>
+                        </label>
+
+                        <div class="container-password-input">
+
+                            <input type="password" id="input-password" name="senha" placeholder="Senha" maxlength="64"
+                                data-translation-placeholder="placeholder_password">
+
+                            <img class="btn-toggle-password" id="toggle-password" src="../imgs/visibility_off.svg"
+                                alt="Mostrar senha">
+
+                        </div>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="input-confirm-password">
+                            <img src="../imgs/key.svg" alt="">
+                            <span data-translation="label_confirm_password">Confirmar Senha:</span>
+                        </label>
+
+                        <div class="container-password-input">
+
+                            <input type="password" id="input-confirm-password" name="confirmar-senha" placeholder="Confirmar Senha" maxlength="64"
+                                data-translation-placeholder="placeholder_confirm_pwd">
+
+                            <img class="btn-toggle-password" id="toggle-confirm-password" src="../imgs/visibility_off.svg"
+                                alt="Mostrar confirmar senha">
+
+                        </div>
+
+                    </div>
+
+                    </div>
+
+                    <div class="password-strength">
+
+                        <div class="strength-bar">
+                            <span id="strength-fill"></span>
+                        </div>
+
+                        <p id="strength-text" aria-live="polite">Força da senha: -</p>
+
+                        <ul class="password-rules">
+                            <li id="rule-length">Pelo menos 8 caracteres</li>
+                            <li id="rule-upper">Uma letra maiúscula</li>
+                            <li id="rule-lower">Uma letra minúscula</li>
+                            <li id="rule-number">Um número</li>
+                            <li id="rule-special">Um caractere especial (ex.: ! @ # $)</li>
+                        </ul>
+
+                    </div>
 
                     </div>
 
@@ -169,10 +306,22 @@
 
             <div class="btns">
 
-                <button type="button" class="btn-register" id="btn-register" name="btn-register"
+                <div class="step-buttons">
+
+                    <button type="button" class="btn-back" id="btn-back-step" hidden>
+                        Voltar
+                    </button>
+
+                    <button type="button" class="btn-register" id="btn-next-step">
+                        Próximo
+                    </button>
+
+                    <button type="button" class="btn-register" id="btn-register" hidden name="btn-register"
                     data-translation="btn_submit_register">
                     Cadastrar
                 </button>
+
+                </div>
 
                 <div class="divider">
 
@@ -244,7 +393,5 @@
         </dialog>
 
     </main>
-
 </body>
-
 </html>

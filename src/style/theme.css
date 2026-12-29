@@ -23,6 +23,7 @@
     --icon-filter: none;
 }
 
+html.dark-mode,
 body.dark-mode {
     --bg-page: #1E1915;
     --bg-card: #2C241F;
@@ -40,12 +41,21 @@ body.dark-mode {
     --btn-primary-bg: #DBC2B0;
     --btn-primary-text: #2C241F;
     --btn-primary-border: #DBC2B0;
+
     --btn-secondary-bg: #3F342D;
     --btn-secondary-text: #E9E4DE;
     --btn-secondary-border: #8A7363;
+
     --icon-filter: invert(90%) brightness(115%) contrast(85%);
 }
 
+html.dark-mode body,
+body.dark-mode {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+}
+
+html.dark-mode img:not(.img-user),
 body.dark-mode img:not(.img-user) {
     filter: var(--icon-filter);
 }

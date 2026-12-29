@@ -5,6 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <script>
+    if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.classList.add("dark-mode");
+    }
+    </script>
+
     <title data-translation="doc_title_dashboard">Dashboard</title>
 
     <link rel="stylesheet" href="../../style/tenant/dashboard-tenant.css">
@@ -69,103 +75,113 @@
 
         <section class="container-dashboard-content">
 
-            <div class="dashboard-grid">
+            <div class="next-due" id="next-due" aria-live="polite"></div>
 
-                <div class="dashboard-col">
+            <div class="stats-grid">
 
-                    <section class="dashboard-box">
-
-                        <div class="box-header" data-translation="box_latest_rentals">
-                            Últimos Livros Alugados
-                        </div>
-
-                        <div class="box-content">
-
-                            <ol class="list-rented-books" id="tenant-latest-rentals">
-                                <li>Nenhum aluguel realizado</li>
-                            </ol>
-
-                        </div>
-
-                    </section>
-
-                    <section class="dashboard-box">
-
-                        <div class="box-header" data-translation="box_status_rentals">
-                            Status dos Aluguéis
-                        </div>
-
-                        <div class="box-content">
-
-                            <div class="status-summary-bar">
-
-                                <span class="badge-header badge-green" data-translation="badge_ontime">
-                                    EM DIA
-                                </span>
-
-                                <span class="badge-header badge-yellow" data-translation="badge_warning">
-                                    PERTO DE VENCER
-                                </span>
-
-                                <span class="badge-header badge-red" data-translation="badge_late">
-                                    ATRASADO
-                                </span>
-
-                            </div>
-
-                            <div class="status-table" id="tenant-status-table">
-
-                                <div class="status-row">
-                                    <span>Nenhum aluguel ativo</span>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </section>
-
+                <div class="stat-card ">
+                    <span class="stat-label">Aluguéis ativos</span>
+                    <strong class="stat-value" id="stat-active">0</strong>
                 </div>
 
-                <div class="dashboard-col">
+                <div class="stat-card stat-yellow">
+                    <span class="stat-label">Perto de vencer</span>
+                    <strong class="stat-value" id="stat-warning">0</strong>
+                </div>
 
-                    <section class="dashboard-box">
+                <div class="stat-card stat-red">
+                    <span class="stat-label">Atrasados</span>
+                    <strong class="stat-value" id="stat-late">0</strong>
+                </div>
 
-                        <div class="box-header" data-translation="box_qty_books_rent">
-                            Quantidade de Livros Para Alugar
-                        </div>
+                <div class="stat-card ">
+                    <span class="stat-label">Livros já alugados</span>
+                    <strong class="stat-value" id="stat-total">0</strong>
+                </div>
 
-                        <div class="box-content">
+            </div>
 
-                            <div class="list-quantities" id="available-books-list">
+            <div class="dashboard-grid">
 
-                                <div class="item-qty">
+                <section class="dashboard-box">
 
-                                    <span>
-                                        Nenhum livro disponível
-                                    </span>
+                    <div class="box-header" data-translation="box_status_rentals">
+                        Situação dos Aluguéis
+                    </div>
 
-                                    <span>
-                                        qtd. 0
-                                    </span>
+                    <div class="box-content">
+                        <div class="donut-area">
 
+                            <div class="donut" id="status-donut" role="img" aria-label="Situação dos aluguéis ativos">
+                                <div class="donut-center">
+                                    <strong id="donut-total">0</strong>
+                                    <span>ativos</span>
                                 </div>
-
                             </div>
 
+                            <ul class="legend" id="status-legend"></ul>
+
                         </div>
+                    </div>
 
-                    </section>
+                </section>
 
-                    <section class="dashboard-box">
+                <section class="dashboard-box">
 
-                        <div class="box-header" data-translation="box_most_rented">
-                            Livro Mais Alugado
-                        </div>
+                    <div class="box-header">
+                        Aluguéis nos Últimos 6 Meses
+                    </div>
 
-                        <div class="box-content most-rented-content">
+                    <div class="box-content">
+                        <div class="column-chart" id="monthly-chart"></div>
+                    </div>
 
-                            <div class="book-info-text">
+                </section>
+
+                <section class="dashboard-box">
+
+                    <div class="box-header">
+                        Meus Livros Alugados
+                    </div>
+
+                    <div class="box-content">
+                        <div class="status-table" id="tenant-status-table"></div>
+                    </div>
+
+                </section>
+
+                <section class="dashboard-box">
+
+                    <div class="box-header" data-translation="box_latest_rentals">
+                        Últimos Livros Alugados
+                    </div>
+
+                    <div class="box-content">
+                        <ol class="list-rented-books" id="tenant-latest-rentals"></ol>
+                    </div>
+
+                </section>
+
+                <section class="dashboard-box">
+
+                    <div class="box-header">
+                        Livros Mais Alugados da Biblioteca
+                    </div>
+
+                    <div class="box-content">
+                        <div class="bar-chart" id="popular-chart"></div>
+                    </div>
+
+                </section>
+
+                <section class="dashboard-box">
+
+                    <div class="box-header" data-translation="box_most_rented">
+                        Livro Mais Alugado
+                    </div>
+
+                    <div class="box-content most-rented-content">
+                        <div class="book-info-text">
 
                                 <p>
                                     <strong data-translation="label_book_title">
@@ -212,21 +228,22 @@
                             <div class="book-cover">
 
                                 <img src="../../imgs/book-cover-ex.jpg" alt="Capa do livro">
+                    </div>
 
-                            </div>
+                </section>
 
-                        </div>
+                <section class="dashboard-box box-wide">
 
-                    </section>
+                    <div class="box-header" data-translation="box_qty_books_rent">
+                        Quantidade de Livros Para Alugar
+                    </div>
 
-                </div>
-
+                    <div class="box-content">
+                        <div class="list-quantities" id="available-books-list"></div>
+                    </div>
+                </section>
             </div>
-
         </section>
-
     </main>
-
 </body>
-
 </html>

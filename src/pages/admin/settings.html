@@ -5,6 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <script>
+    if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.classList.add("dark-mode");
+    }
+    </script>
+
     <title data-translation="doc_title_settings">Configurações</title>
 
     <link rel="stylesheet" href="../../style/admin/settings.css">
@@ -38,7 +44,7 @@
             <div class="container-title-img-form">
 
                 <div class="img-form">
-                    <a href="../../pages/admin/dashboard-admin">
+                    <a href="../admin/dashboard-admin.html">
                         <img src="../../imgs/back-arrow.svg">
                     </a>
                 </div>
@@ -101,19 +107,11 @@
                         <option value="es">
                             Español - Espanha
                         </option>
-
                     </select>
-
                 </div>
-
             </div>
-
             <hr class="line">
-
         </section>
-
     </main>
-
 </body>
-
 </html>

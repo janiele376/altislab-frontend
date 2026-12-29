@@ -5,6 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <script>
+    if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.classList.add("dark-mode");
+    }
+    </script>
+
     <title data-translation="doc_title_settings">Configurações</title>
 
     <link rel="stylesheet" href="../../style/tenant/settings-profile.css">
@@ -59,11 +65,13 @@
 
             <div class="container-btns">
 
-                <button type="button" class="btn-profile active" data-translation="tab_profile">
+                <button type="button" class="btn-profile active"
+                    data-translation="tab_profile">
                     Perfil
                 </button>
 
-                <a href="../tenant/settings-accessibility.html" class="btn-accessibility"
+                <a href="../tenant/settings-accessibility.html"
+                    class="btn-accessibility"
                     data-translation="tab_accessibility">
                     Acessibilidade
                 </a>
@@ -89,9 +97,7 @@
                     <img src="../../imgs/mail.svg" alt="E-mail">
 
                     <p id="profile-email">
-                        <span data-translation="label_email">
-                            E-mail:
-                        </span>
+                        <span data-translation="label_email">E-mail:</span>
                     </p>
 
                 </div>
@@ -101,9 +107,7 @@
                     <img src="../../imgs/telephone.svg" alt="Telefone">
 
                     <p id="profile-phone">
-                        <span data-translation="label_phone">
-                            Telefone:
-                        </span>
+                        <span data-translation="label_phone">Telefone:</span>
                     </p>
 
                 </div>
@@ -125,9 +129,7 @@
                     <img src="../../imgs/cpf.svg" alt="CPF">
 
                     <p id="profile-cpf">
-                        <span data-translation="label_cpf">
-                            CPF:
-                        </span>
+                        <span data-translation="label_cpf">CPF:</span>
                     </p>
 
                 </div>
@@ -137,9 +139,7 @@
                     <img src="../../imgs/location.svg" alt="Endereço">
 
                     <p id="profile-address">
-                        <span data-translation="label_address">
-                            Endereço:
-                        </span>
+                        <span data-translation="label_address">Endereço:</span>
                     </p>
 
                 </div>
@@ -157,11 +157,7 @@
                 </span>
 
             </a>
-
         </section>
-
     </main>
-
 </body>
-
 </html>

@@ -85,7 +85,7 @@ body.dark-mode #body {
     color: var(--text-main, #55463C);
 
     width: 100%;
-    max-width: 22rem;
+    max-width: 28rem;
     border-radius: 1.875rem;
     padding: 2rem 1.5rem;
 
@@ -149,35 +149,41 @@ body.dark-mode #body {
     width: 100%;
 }
 
-.imgs-form {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    gap: 3.375rem;
-    padding-top: 2.125rem;
-
-    flex-shrink: 0;
-}
-
-.imgs-form img {
-    width: 1.5rem;
-    height: 1.5rem;
-    object-fit: contain;
-}
-
 .info {
     display: flex;
     flex-direction: column;
     flex: 1;
     min-width: 0;
+    gap: 0.75rem;
 }
-.info p {
+.field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+.field-row.street-row {
+    grid-template-columns: 3fr 1fr;
+}
+.field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.375rem;
+}
+.field label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+
     font-size: 0.95rem;
     font-weight: bold;
     line-height: 1.25rem;
-
-    margin-bottom: 0.375rem;
+}
+.field label img {
+    width: 1.25rem;
+    height: 1.25rem;
+    object-fit: contain;
 }
 .info input {
     display: block;
@@ -187,7 +193,6 @@ body.dark-mode #body {
     height: 2.5rem;
 
     padding: 0.5rem 0.75rem;
-    margin-bottom: 0.75rem;
 
     border: 1px solid var(--border-color, #55463C);
     border-radius: 0.625rem;
@@ -227,13 +232,11 @@ body.dark-mode .info input[type="date"] {
     align-items: center;
 
     width: 100%;
-    margin-bottom: 0.75rem;
 }
 
 .container-password-input input {
     width: 100%;
     padding-right: 2.5rem;
-    margin-bottom: 0;
 }
 
 .container-password-input .btn-toggle-password {
@@ -255,9 +258,6 @@ body.dark-mode .info input[type="date"] {
     opacity: 1;
 }
 
-.info .container-password-input:last-child {
-    margin-bottom: 0;
-}
 .container-form .btns {
     display: flex;
     flex-direction: column;
@@ -467,6 +467,87 @@ button:disabled {
     background-color: #9a7b66;
     color: white;
 }
+.password-strength {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+}
+
+.strength-bar {
+    height: 0.5rem;
+    border-radius: 1rem;
+    overflow: hidden;
+    background-color: var(--bg-input, #E9E4DE);
+}
+
+#strength-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    transition: width 0.2s, background-color 0.2s;
+}
+
+#strength-fill.weak {
+    background-color: #b3362b;
+}
+
+#strength-fill.medium {
+    background-color: #c98a14;
+}
+
+#strength-fill.strong {
+    background-color: #2e7d32;
+}
+
+.password-rules {
+    list-style: none;
+}
+
+.password-rules li::before {
+    content: "✗ ";
+}
+
+.password-rules li.valid {
+    font-weight: bold;
+}
+
+.password-rules li.valid::before {
+    content: "✓ ";
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.step[hidden] {
+    display: none;
+}
+
+.step-count {
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.step-title {
+    text-align: center;
+}
+
+.step-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 15rem;
+}
+
+.container-form .btns .btn-back {
+    background-color: transparent;
+    color: var(--text-main, #55463C);
+}
+
 @media (max-width: 900px) {
 
     #header .title {
@@ -474,8 +555,19 @@ button:disabled {
     }
 
     #body {
+        flex-direction: column;
         gap: 2rem;
         padding: 3rem 5%;
+    }
+
+    .container-phrase {
+        flex: none;
+        width: 100%;
+        text-align: center;
+    }
+
+    .container-phrase .phrase {
+        margin: auto;
     }
 
     .container-phrase .phrase .line1 {
@@ -492,7 +584,7 @@ button:disabled {
     }
 
     .container-form {
-        max-width: 20rem;
+        max-width: 28rem;
     }
 
     .info input,
@@ -553,6 +645,14 @@ button:disabled {
         padding: 1.5rem 1rem;
     }
 
+    .field-row {
+        grid-template-columns: 1fr;
+    }
+
+    .field-row.street-row {
+        grid-template-columns: 2.5fr 1fr;
+    }
+
     .info input,
     .container-password-input {
         width: 100%;
@@ -588,10 +688,6 @@ button:disabled {
         padding: 1.5rem 0.75rem;
     }
 
-    .container-form-imgs {
-        gap: 0.5rem;
-    }
-
     .container-phrase .phrase .line2,
     .container-phrase .phrase .line3 {
         font-size: 1.7rem;
@@ -601,7 +697,7 @@ button:disabled {
         font-size: 0.8rem;
     }
 
-    .info p {
+    .field label {
         font-size: 0.85rem;
     }
 

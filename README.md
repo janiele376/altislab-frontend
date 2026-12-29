@@ -40,10 +40,10 @@ altislab-frontend/
     ├── js/
     │   ├── admin/
     │   │   ├── dashboard-admin.js
-    │   │   ├── list-books.js
-    │   │   ├── list-publishers.js
-    │   │   ├── list-rentals.js
-    │   │   ├── list-users.js
+    │   │   ├── books.js
+    │   │   ├── publishers.js
+    │   │   ├── rentals.js
+    │   │   ├── users.js
     │   │   └── settings.js
     │   ├── tenant/
     │   │   ├── dashboard-tenant.js
@@ -57,10 +57,10 @@ altislab-frontend/
     ├── pages/
     │   ├── admin/
     │   │   ├── dashboard-admin.html
-    │   │   ├── list-books.html
-    │   │   ├── list-publishers.html
-    │   │   ├── list-rentals.html
-    │   │   ├── list-users.html
+    │   │   ├── books.html
+    │   │   ├── publishers.html
+    │   │   ├── rentals.html
+    │   │   ├── users.html
     │   │   └── settings.html
     │   ├── tenant/
     │   │   ├── dashboard-tenant.html
@@ -73,10 +73,10 @@ altislab-frontend/
     └── style/
         ├── admin/
         │   ├── dashboard-admin.css
-        │   ├── list-books.css
-        │   ├── list-publishers.css
-        │   ├── list-rentals.css
-        │   ├── list-users.css
+        │   ├── books.css
+        │   ├── publishers.css
+        │   ├── rentals.css
+        │   ├── users.css
         │   └── settings.css
         ├── tenant/
         │   ├── dashboard-tenant.css

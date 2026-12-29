@@ -323,6 +323,234 @@ body.dark-mode .card-red {
     background-color: var(--bg-input, white);
 }
 
+.status-table {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.status-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+.status-tag {
+    flex-shrink: 0;
+    padding: 0.15rem 0.5rem;
+    border-radius: 1rem;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+.tag-green {
+    background-color: #D8F8E1;
+    color: #2E7D32;
+}
+
+.tag-yellow {
+    background-color: #FFF4D4;
+    color: #E67E22;
+}
+
+.tag-red {
+    background-color: #FCD8D8;
+    color: #C0392B;
+}
+
+body.dark-mode .tag-green {
+    background-color: rgba(46, 125, 50, 0.25);
+    color: #81C784;
+}
+
+body.dark-mode .tag-yellow {
+    background-color: rgba(230, 126, 34, 0.25);
+    color: #FFB74D;
+}
+
+body.dark-mode .tag-red {
+    background-color: rgba(192, 57, 43, 0.25);
+    color: #E57373;
+}
+
+/* Resumo e gráficos */
+.next-due {
+    margin-bottom: 1rem;
+    padding: 0.8rem 1.2rem;
+    border: 1px solid var(--border-color, #55463C);
+    border-left: 0.5rem solid #2E7D32;
+    border-radius: 0.8rem;
+    background-color: var(--bg-card, #DBC2B0);
+    font-weight: bold;
+}
+
+.next-due.warning {
+    border-left-color: #E67E22;
+}
+
+.next-due.late {
+    border-left-color: #C0392B;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--border-color, #55463C);
+    border-radius: 1rem;
+    background-color: var(--bg-card, #DBC2B0);
+    font-size: 0.85rem;
+}
+
+.stat-value {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.stat-yellow {
+    border-top: 0.3rem solid #E67E22;
+}
+
+.stat-red {
+    border-top: 0.3rem solid #C0392B;
+}
+
+.box-wide {
+    grid-column: 1 / -1;
+}
+
+.donut-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.donut {
+    width: 9rem;
+    height: 9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.donut-center {
+    width: 6rem;
+    height: 6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--bg-card, #DBC2B0);
+}
+
+.donut-center strong {
+    font-size: 1.6rem;
+}
+
+.legend {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.legend-color {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 0.2rem;
+}
+
+.column-chart {
+    height: 11rem;
+    display: flex;
+    align-items: stretch;
+    gap: 0.6rem;
+}
+
+.column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.column-track {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    border-bottom: 1px solid var(--border-color, #55463C);
+}
+
+.column-fill {
+    width: 60%;
+    max-width: 2.5rem;
+    border-radius: 4px 4px 0 0;
+    background-color: var(--btn-primary-bg, #55463C);
+}
+
+.bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.bar-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.bar-fill {
+    height: 0.6rem;
+    border-radius: 0 4px 4px 0;
+    background-color: var(--btn-primary-bg, #55463C);
+}
+
+.list-quantities {
+    max-height: 16rem;
+    overflow-y: auto;
+}
+
+.stats-grid {
+    margin-bottom: 0;
+}
+
+.dashboard-box {
+    min-width: 0;
+}
+
+.scroll-list {
+    max-height: 16rem;
+    overflow-y: auto;
+}
+
 @media (max-width: 900px) {
     #header {
         min-height: 6rem;
@@ -364,6 +592,11 @@ body.dark-mode .card-red {
     }
 
     .dashboard-grid {
+        gap: 1rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1rem;
     }
 
@@ -419,6 +652,7 @@ body.dark-mode .card-red {
 
     .container-menu .menu-item {
         flex: none;
+        width: auto;
         min-width: 6.5rem;
         min-height: 2.7rem;
         font-size: 0.8rem;

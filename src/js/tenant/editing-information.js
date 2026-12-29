@@ -1,3 +1,4 @@
+
 const usuarios = JSON.parse(localStorage.getItem("usuarios")) || []
 const userLoggedId = Number(localStorage.getItem("userLoggedId"))
 
@@ -7,7 +8,13 @@ let inputEmail = document.querySelector("#input-email")
 let inputPhone = document.querySelector("#input-telefone")
 let inputBirth = document.querySelector("#input-data-nasc")
 let inputCpf = document.querySelector("#input-cpf")
-let inputLocal = document.querySelector("#input-localizacao")
+
+let inputCep = document.querySelector("#input-cep")
+let inputStreet = document.querySelector("#input-street")
+let inputNumber = document.querySelector("#input-number")
+let inputComplement = document.querySelector("#input-complement")
+let inputDistrict = document.querySelector("#input-district")
+let inputCityState = document.querySelector("#input-city-state")
 
 let profilePhoto = document.querySelector("#edit-profile-img")
 let btnChangePhoto = document.querySelector("#btn-change-photo")
@@ -30,7 +37,7 @@ let closeModalBtn = document.querySelector("#closeModalBtn")
 let newPhoto = null
 
 const userLogged = usuarios.find(function (user) {
-    return user.id === userLoggedId
+    return Number(user.id) === userLoggedId
 })
 
 if (!userLogged) {
@@ -41,13 +48,24 @@ else {
 }
 
 function loadUser() {
+
     profileName.textContent = userLogged.name
 
-    inputEmail.value = userLogged.email
-    inputPhone.value = userLogged.phone
-    inputBirth.value = userLogged.dateBirth
-    inputCpf.value = userLogged.cpf
-    inputLocal.value = userLogged.local
+    inputEmail.value = userLogged.email || ""
+    inputPhone.value = userLogged.phone || ""
+    inputBirth.value = userLogged.dateBirth || ""
+    inputCpf.value = userLogged.cpf || ""
+
+    inputCep.value = userLogged.cep || ""
+    inputStreet.value = userLogged.street || ""
+    inputNumber.value = userLogged.number || ""
+    inputComplement.value = userLogged.complement || ""
+    inputDistrict.value = userLogged.district || ""
+    inputCityState.value = userLogged.cityState || ""
+
+    if (!userLogged.street && userLogged.local) {
+        inputStreet.value = userLogged.local
+    }
 
     if (userLogged.photoProfile) {
         profilePhoto.src = userLogged.photoProfile
@@ -73,6 +91,12 @@ inputPhoto.addEventListener("change", function () {
         return
     }
 
+    if (!photo.type.startsWith("image/")) {
+        alert("Selecione um arquivo de imagem válido!")
+        inputPhoto.value = ""
+        return
+    }
+
     const reader = new FileReader()
 
     reader.readAsDataURL(photo)
@@ -83,14 +107,94 @@ inputPhoto.addEventListener("change", function () {
     }
 })
 
+inputCep.addEventListener("input", searchCep)
+
+async function searchCep() {
+
+    const cep = inputCep.value.replace(/\D/g, "")
+
+    if (cep.length !== 8) {
+        return
+    }
+
+    try {
+
+        const response = await fetch(
+            `https://viacep.com.br/ws/${cep}/json/`
+        )
+
+        const data = await response.json()
+
+        if (cep !== inputCep.value.replace(/\D/g, "")) {
+            return
+        }
+
+        if (data.erro) {
+            alert("CEP não encontrado!")
+            return
+        }
+
+        inputStreet.value = data.logradouro || ""
+        inputDistrict.value = data.bairro || ""
+        inputCityState.value = `${data.localidade || ""}-${data.uf || ""}`
+
+        if (data.logradouro) {
+            inputNumber.focus()
+        }
+        else {
+            inputStreet.focus()
+        }
+
+    }
+    catch (error) {
+        alert("Não foi possível consultar o CEP. Preencha o endereço manualmente.")
+    }
+}
+
+function getAddressData() {
+
+    const address = {
+        cep: inputCep.value.trim(),
+        street: inputStreet.value.trim(),
+        number: inputNumber.value.trim(),
+        complement: inputComplement.value.trim(),
+        district: inputDistrict.value.trim(),
+        cityState: inputCityState.value.trim()
+    }
+
+    const streetComplete = [
+        address.street,
+        address.number,
+        address.complement
+    ].filter(Boolean).join(", ")
+
+    address.local = [
+        streetComplete,
+        address.district,
+        address.cityState,
+        address.cep
+    ].filter(Boolean).join(", ")
+
+    return address
+}
+
 btnSave.addEventListener("click", function () {
 
     if (
-        inputEmail.value === "" ||
-        inputPhone.value === "" ||
-        inputLocal.value === ""
+        inputEmail.value.trim() === "" ||
+        inputPhone.value.trim() === "" ||
+        inputCep.value.trim() === "" ||
+        inputStreet.value.trim() === "" ||
+        inputNumber.value.trim() === "" ||
+        inputDistrict.value.trim() === "" ||
+        inputCityState.value.trim() === ""
     ) {
-        alert("Preencha todos os campos!")
+        alert("Preencha todos os campos obrigatórios!")
+        return
+    }
+
+    if (inputCep.value.replace(/\D/g, "").length !== 8) {
+        alert("Informe um CEP válido!")
         return
     }
 
@@ -104,9 +208,14 @@ btnSave.addEventListener("click", function () {
         return
     }
 
+    if (!inputEmail.checkValidity()) {
+        alert("Informe um e-mail válido!")
+        return
+    }
+
     const emailExists = usuarios.find(function (user) {
-        return user.email === inputEmail.value &&
-            user.id !== userLoggedId
+        return user.email.toLowerCase() === inputEmail.value.trim().toLowerCase() &&
+            Number(user.id) !== userLoggedId
     })
 
     if (emailExists) {
@@ -138,12 +247,26 @@ btnSave.addEventListener("click", function () {
             return
         }
 
+        const passwordRules = {
+            length: inputNewPassword.value.length >= 8,
+            upper: /\p{Lu}/u.test(inputNewPassword.value),
+            lower: /\p{Ll}/u.test(inputNewPassword.value),
+            number: /\d/.test(inputNewPassword.value),
+            special: /[^\p{L}\d\s]/u.test(inputNewPassword.value)
+        }
+
+        if (!Object.values(passwordRules).every(Boolean)) {
+            alert("A senha precisa ter pelo menos 8 caracteres, uma letra maiúscula, uma minúscula, um número e um caractere especial!")
+            return
+        }
+
         userLogged.password = inputNewPassword.value
     }
 
-    userLogged.email = inputEmail.value
-    userLogged.phone = inputPhone.value
-    userLogged.local = inputLocal.value
+    userLogged.email = inputEmail.value.trim()
+    userLogged.phone = inputPhone.value.trim()
+
+    Object.assign(userLogged, getAddressData())
 
     if (newPhoto !== null) {
         userLogged.photoProfile = newPhoto
