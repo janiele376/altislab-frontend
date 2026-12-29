@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -6,9 +7,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <script>
-    if (localStorage.getItem("theme") === "dark") {
-        document.documentElement.classList.add("dark-mode");
-    }
+        if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.classList.add("dark-mode");
+        }
     </script>
 
     <title data-translation="doc_title_settings">Configurações</title>
@@ -159,7 +160,9 @@
 
             <hr class="line">
 
-            <div class="container-profile-information">
+            <!-- ENDEREÇO -->
+
+            <div class="container-profile-information address-information">
 
                 <div class="profile-field">
 
@@ -175,6 +178,8 @@
 
                 <div class="profile-field">
 
+                    <span class="field-icon-spacer" aria-hidden="true"></span>
+
                     <label for="input-street">Logradouro:</label>
 
                     <input type="text" name="street" id="input-street"
@@ -184,6 +189,8 @@
 
                 <div class="profile-field">
 
+                    <span class="field-icon-spacer" aria-hidden="true"></span>
+
                     <label for="input-number">Número:</label>
 
                     <input type="text" name="number" id="input-number"
@@ -192,6 +199,8 @@
                 </div>
 
                 <div class="profile-field">
+
+                    <span class="field-icon-spacer" aria-hidden="true"></span>
 
                     <label for="input-complement">Complemento:</label>
 
@@ -203,6 +212,8 @@
 
                 <div class="profile-field">
 
+                    <span class="field-icon-spacer" aria-hidden="true"></span>
+
                     <label for="input-district">Bairro:</label>
 
                     <input type="text" name="district" id="input-district"
@@ -211,6 +222,8 @@
                 </div>
 
                 <div class="profile-field">
+
+                    <span class="field-icon-spacer" aria-hidden="true"></span>
 
                     <label for="input-city-state">Cidade-Estado:</label>
 
@@ -391,7 +404,9 @@
                     data-translation="btn_close">
                     Fechar
                 </button>
+
             </div>
+
         </div>
     </dialog>
 </body>

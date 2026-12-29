@@ -227,7 +227,9 @@ body {
     font-size: 0.9rem;
     font-weight: bold;
     line-height: 1.4;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
 }
 
 .profile-field > input,
@@ -275,6 +277,18 @@ body {
 
 body.dark-mode .profile-field > input[type="date"] {
     color-scheme: dark;
+}
+
+/* CAMPOS DE ENDEREÇO */
+
+.address-information .profile-field {
+    grid-template-columns: 1.5rem minmax(0, 9rem) minmax(0, 1fr);
+}
+
+.field-icon-spacer {
+    display: block;
+    width: 1.4rem;
+    height: 1.4rem;
 }
 
 .container-password-input {
@@ -537,14 +551,12 @@ body.dark-mode .profile-field > input[type="date"] {
 }
 
 @media (hover: none) {
-
     .overlay-change-photo {
         opacity: 1;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .img-form a,
     .wrapper-avatar-change .img-user,
     .overlay-change-photo,
@@ -631,7 +643,8 @@ body.dark-mode .profile-field > input[type="date"] {
     }
 
     .profile-field > img,
-    .password-field > img {
+    .password-field > img,
+    .field-icon-spacer {
         grid-column: 1;
         grid-row: 1;
         width: 1.25rem;
@@ -642,6 +655,8 @@ body.dark-mode .profile-field > input[type="date"] {
     .password-field label {
         grid-column: 2;
         grid-row: 1;
+        overflow-wrap: normal;
+        word-break: normal;
     }
 
     .profile-field > input,
