@@ -548,6 +548,29 @@ button:disabled {
     color: var(--text-main, #55463C);
 }
 
+.photo-field {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.btn-remove-photo {
+    border: none;
+    background: transparent;
+    color: var(--text-main, #55463C);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.btn-remove-photo[hidden] {
+    display: none;
+}
+
+.photo-hint {
+    font-size: 0.8rem;
+}
+
 @media (max-width: 900px) {
 
     #header .title {

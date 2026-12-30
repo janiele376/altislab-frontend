@@ -84,11 +84,32 @@
 
                 <div class="info">
 
-                    <p class="step-count" id="step-count" aria-live="polite">Etapa 1 de 3</p>
+                    <p class="step-count" id="step-count" aria-live="polite">Etapa 1 de 4</p>
 
                     <div class="step" data-step="1">
 
-                    <h3 class="step-title">Informações</h3>
+                    <h3 class="step-title">Seu Perfil</h3>
+
+                    <div class="photo-field">
+
+                        <div class="container-preview-photo">
+                            <img id="preview-photo" src="../imgs/user.svg" alt="Pré-visualização">
+                        </div>
+
+                        <input type="file" id="input-file-photo" accept="image/*">
+
+                        <button type="button" id="btn-choose-gallery" class="btn-choose-gallery"
+                            data-translation="btn_choose_gallery">
+                            Escolher da Galeria
+                        </button>
+
+                        <button type="button" id="btn-remove-photo" class="btn-remove-photo" hidden>
+                            Remover foto
+                        </button>
+
+                        <p class="photo-hint">A foto é opcional.</p>
+
+                    </div>
 
                     <div class="field">
 
@@ -100,6 +121,12 @@
                         <input id="input-name" type="text" name="nome-completo" placeholder="Maria da Silva">
 
                     </div>
+
+                    </div>
+
+                    <div class="step" data-step="2" hidden>
+
+                    <h3 class="step-title">Dados Cadastrais</h3>
 
                     <div class="field-row">
 
@@ -155,7 +182,7 @@
 
                     </div>
 
-                    <div class="step" data-step="2" hidden>
+                    <div class="step" data-step="3" hidden>
 
                     <h3 class="step-title">Endereço</h3>
 
@@ -234,7 +261,7 @@
 
                     </div>
 
-                    <div class="step" data-step="3" hidden>
+                    <div class="step" data-step="4" hidden>
 
                     <h3 class="step-title">Senha</h3>
 
@@ -342,56 +369,8 @@
 
         </form>
 
-        <dialog id="modal-photo">
-
-            <div class="modal-photo-content">
-
-                <div class="modal-photo-title">
-
-                    <h2 data-translation="modal_photo_title">
-                        Foto de Perfil
-                    </h2>
-
-                </div>
-
-                <div class="modal-photo-body">
-
-                    <p data-translation="modal_photo_prompt">
-                        Deseja adicionar uma foto de perfil agora?
-                    </p>
-
-                    <div class="container-preview-photo">
-
-                        <img id="preview-photo" src="../imgs/user.svg" alt="Pré-visualização">
-
-                    </div>
-
-                    <input type="file" id="input-file-photo" accept="image/*">
-
-                    <button type="button" id="btn-choose-gallery" class="btn-choose-gallery"
-                        data-translation="btn_choose_gallery">
-                        Escolher da Galeria
-                    </button>
-
-                    <div class="modal-photo-buttons">
-
-                        <button type="button" id="btn-confirm-photo" class="btn-confirm-photo"
-                            data-translation="btn_confirm">
-                            Salvar
-                        </button>
-
-                        <button type="button" id="btn-skip-photo" class="btn-skip-photo" data-translation="btn_skip">
-                            Pular
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </dialog>
-
     </main>
+
 </body>
+
 </html>

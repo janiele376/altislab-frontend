@@ -1,4 +1,3 @@
-
 const usuarios = JSON.parse(localStorage.getItem("usuarios")) || []
 const userLoggedId = Number(localStorage.getItem("userLoggedId"))
 
@@ -29,6 +28,19 @@ let toggleNewPassword = document.querySelector("#toggle-new-password")
 let toggleConfirmPassword = document.querySelector("#toggle-confirm-password")
 
 let btnSave = document.querySelector("#btn-save-changes")
+
+let passwordModal = document.querySelector("#passwordModal")
+let passwordForm = document.querySelector("#password-form")
+let btnEditPassword = document.querySelector("#btn-edit-password")
+let btnClosePassword = document.querySelector("#btn-close-password")
+let btnForgotCurrent = document.querySelector("#btn-forgot-current")
+let passwordError = document.querySelector("#password-error")
+let strengthFill = document.querySelector("#strength-fill")
+let strengthText = document.querySelector("#strength-text")
+
+let supportEmail = document.querySelector("#supportEmail")
+let supportMessage = document.querySelector("#supportMessage")
+let btnSendSupport = document.querySelector("#btn-send-support")
 
 let supportModal = document.querySelector("#supportModal")
 let openModalBtn = document.querySelector("#openModalBtn")
@@ -107,7 +119,18 @@ inputPhoto.addEventListener("change", function () {
     }
 })
 
-inputCep.addEventListener("input", searchCep)
+inputCep.addEventListener("input", function () {
+    const digits = inputCep.value.replace(/\D/g, "").slice(0, 8)
+    inputCep.value = digits.replace(/^(\d{5})(\d)/, "$1-$2")
+    searchCep()
+})
+
+inputPhone.addEventListener("input", function () {
+    const digits = inputPhone.value.replace(/\D/g, "").slice(0, 11)
+    inputPhone.value = digits
+        .replace(/^(\d{2})(\d)/, "($1) $2")
+        .replace(/(\d{5})(\d)/, "$1-$2")
+})
 
 async function searchCep() {
 
@@ -198,16 +221,6 @@ btnSave.addEventListener("click", function () {
         return
     }
 
-    if (inputCurrentPassword.value === "") {
-        alert("Digite sua senha atual para confirmar as alterações!")
-        return
-    }
-
-    if (inputCurrentPassword.value !== userLogged.password) {
-        alert("Senha atual incorreta!")
-        return
-    }
-
     if (!inputEmail.checkValidity()) {
         alert("Informe um e-mail válido!")
         return
@@ -221,46 +234,6 @@ btnSave.addEventListener("click", function () {
     if (emailExists) {
         alert("Este e-mail já está sendo utilizado!")
         return
-    }
-
-    const wantsChangePassword =
-        inputNewPassword.value !== "" ||
-        inputConfirmPassword.value !== ""
-
-    if (wantsChangePassword) {
-
-        if (
-            inputNewPassword.value === "" ||
-            inputConfirmPassword.value === ""
-        ) {
-            alert("Preencha a nova senha e a confirmação!")
-            return
-        }
-
-        if (inputNewPassword.value !== inputConfirmPassword.value) {
-            alert("As novas senhas estão diferentes!")
-            return
-        }
-
-        if (inputNewPassword.value === userLogged.password) {
-            alert("A nova senha não pode ser igual à senha atual!")
-            return
-        }
-
-        const passwordRules = {
-            length: inputNewPassword.value.length >= 8,
-            upper: /\p{Lu}/u.test(inputNewPassword.value),
-            lower: /\p{Ll}/u.test(inputNewPassword.value),
-            number: /\d/.test(inputNewPassword.value),
-            special: /[^\p{L}\d\s]/u.test(inputNewPassword.value)
-        }
-
-        if (!Object.values(passwordRules).every(Boolean)) {
-            alert("A senha precisa ter pelo menos 8 caracteres, uma letra maiúscula, uma minúscula, um número e um caractere especial!")
-            return
-        }
-
-        userLogged.password = inputNewPassword.value
     }
 
     userLogged.email = inputEmail.value.trim()
@@ -283,10 +256,156 @@ function saveUsers() {
     localStorage.setItem("usuarios", JSON.stringify(usuarios))
 }
 
-openModalBtn.addEventListener("click", function () {
+// ---------- MODAL DE SENHA ----------
+
+function checkPassword(value) {
+    return {
+        length: value.length >= 8,
+        upper: /\p{Lu}/u.test(value),
+        lower: /\p{Ll}/u.test(value),
+        number: /\d/.test(value),
+        special: /[^\p{L}\d\s]/u.test(value)
+    }
+}
+
+function updateStrength() {
+
+    const value = inputNewPassword.value
+    const rules = checkPassword(value)
+    const score = Object.values(rules).filter(Boolean).length
+
+    Object.keys(rules).forEach(function (rule) {
+        document.querySelector("#rule-" + rule).classList.toggle("valid", rules[rule])
+    })
+
+    strengthFill.className = ""
+    strengthFill.style.width = `${score * 20}%`
+    strengthText.textContent = ""
+
+    if (value === "") {
+        return
+    }
+
+    if (score === 5) {
+        strengthFill.className = "strong"
+        strengthText.textContent = "Forte"
+    }
+    else if (score >= 3) {
+        strengthFill.className = "medium"
+        strengthText.textContent = "Média"
+    }
+    else {
+        strengthFill.className = "weak"
+        strengthText.textContent = "Fraca"
+    }
+}
+
+function resetPasswordModal() {
+
+    passwordForm.reset()
+    passwordError.textContent = ""
+
+    const fields = [inputCurrentPassword, inputNewPassword, inputConfirmPassword]
+    const toggles = [toggleCurrentPassword, toggleNewPassword, toggleConfirmPassword]
+
+    fields.forEach(function (field) {
+        field.type = "password"
+    })
+
+    toggles.forEach(function (toggle) {
+        toggle.src = "../../imgs/visibility_off.svg"
+    })
+
+    updateStrength()
+}
+
+btnEditPassword.addEventListener("click", function () {
+    resetPasswordModal()
+    passwordModal.showModal()
+})
+
+btnClosePassword.addEventListener("click", function () {
+    passwordModal.close()
+})
+
+passwordModal.addEventListener("close", resetPasswordModal)
+
+inputNewPassword.addEventListener("input", updateStrength)
+
+passwordForm.addEventListener("input", function () {
+    passwordError.textContent = ""
+})
+
+passwordForm.addEventListener("submit", function (event) {
+
+    event.preventDefault()
+
+    const current = inputCurrentPassword.value
+    const password = inputNewPassword.value
+    const confirmation = inputConfirmPassword.value
+    let error = ""
+
+    if (!current || !password || !confirmation) {
+        error = "Preencha os três campos."
+    }
+    else if (current !== userLogged.password) {
+        error = "Senha atual incorreta."
+    }
+    else if (!Object.values(checkPassword(password)).every(Boolean)) {
+        error = "A nova senha precisa ser forte (veja os requisitos)."
+    }
+    else if (password === current) {
+        error = "A nova senha não pode ser igual à atual."
+    }
+    else if (password !== confirmation) {
+        error = "A confirmação não confere com a nova senha."
+    }
+
+    passwordError.textContent = error
+
+    if (error) {
+        return
+    }
+
+    userLogged.password = password
+    saveUsers()
+    passwordModal.close()
+    alert("Senha alterada com sucesso!")
+})
+
+// ---------- MODAL DE AJUDA ----------
+
+function openSupport(message) {
+    supportEmail.value = userLogged.email || ""
+    supportMessage.value = message
     supportModal.showModal()
+}
+
+openModalBtn.addEventListener("click", function () {
+    openSupport("")
+})
+
+btnForgotCurrent.addEventListener("click", function () {
+    passwordModal.close()
+    openSupport("Não lembro minha senha atual e preciso de ajuda para trocá-la.")
 })
 
 closeModalBtn.addEventListener("click", function () {
+    supportModal.close()
+})
+
+btnSendSupport.addEventListener("click", function () {
+
+    if (!supportEmail.value.trim() || !supportEmail.checkValidity()) {
+        alert("Informe um e-mail válido!")
+        return
+    }
+
+    if (!supportMessage.value.trim()) {
+        alert("Descreva sua situação ou dúvida!")
+        return
+    }
+
+    alert("Solicitação enviada! Nossa equipe vai entrar em contato.")
     supportModal.close()
 })

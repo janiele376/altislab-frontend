@@ -42,7 +42,7 @@ else {
 
 function loadUser() {
 
-    tenantLoggedName.textContent = userLogged.name
+    tenantLoggedName.textContent = userLogged.name.trim().split(/\s+/)[0]
 
     if (userLogged.photoProfile) {
         profilePhoto.src = userLogged.photoProfile
@@ -214,6 +214,7 @@ function showMostRentedBook() {
 
 function calculateDaysRemaining(dueDate) {
 
+    // compara só as datas, sem considerar o horário
     const today = new Date()
     today.setHours(0, 0, 0, 0)
 
@@ -226,6 +227,7 @@ function getActiveRentals() {
             return rental.userId === userLoggedId && rental.status !== "Inativo"
         })
         .sort(function (a, b) {
+            // quem vence primeiro aparece primeiro
             return calculateDaysRemaining(a.dueDate) - calculateDaysRemaining(b.dueDate)
         })
 }
@@ -259,6 +261,7 @@ function describeDays(dueDate) {
     return `faltam ${days} ${word}`
 }
 
+// cria um elemento com classe e texto (textContent evita injeção de HTML)
 function createElement(tag, className, text) {
     const element = document.createElement(tag)
 
@@ -273,6 +276,7 @@ function createElement(tag, className, text) {
     return element
 }
 
+// cartões de resumo, próxima devolução e gráfico de rosca
 function showSummary() {
     const active = getActiveRentals()
 
@@ -385,6 +389,7 @@ function showMonthlyChart() {
     })
 }
 
+// os 5 livros mais alugados por todos os usuários
 function showPopularBooks() {
     const chart = document.querySelector("#popular-chart")
     const totals = {}
@@ -420,6 +425,7 @@ function showPopularBooks() {
     })
 }
 
+// aceita datas "AAAA-MM-DD" e "DD/MM/AAAA"
 function parseDate(value) {
     const text = String(value || "")
 
